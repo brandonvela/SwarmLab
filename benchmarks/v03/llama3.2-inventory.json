@@ -1,0 +1,276 @@
+{
+  "name": "inventory",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(events) {\n    let skuMap = new Map();\n    for (let event of events) {\n        for (let item of event) {\n            skuMap.set(item.sku, (skuMap.get(item.sku) || 0) + item.qty);\n        }\n    }\n    return Array.from(skuMap.entries()).map(([sku, total]) => [sku, total]);\n}",
+    "ms": 4234,
+    "tokens": 212,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          {
+            "sku": "b",
+            "qty": 2
+          },
+          {
+            "sku": "b",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "b",
+            1
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          {
+            "sku": "10",
+            "qty": 2
+          },
+          {
+            "sku": "2",
+            "qty": 0
+          }
+        ],
+        "expected": [
+          [
+            "10",
+            2
+          ],
+          [
+            "2",
+            0
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "x",
+            "qty": 1
+          },
+          {
+            "sku": "X",
+            "qty": -2
+          },
+          {
+            "sku": "x",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "x",
+            0
+          ],
+          [
+            "X",
+            -2
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "constructor",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "constructor",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "__proto__",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "__proto__",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(events) {\n    let skuMap = new Map();\n    for (let event of events) {\n        for (let item of event) {\n            skuMap.set(item.sku, (skuMap.get(item.sku) || 0) + item.qty);\n        }\n    }\n    return Array.from(skuMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));\n}\n",
+    "ms": 6214,
+    "tokens": 351,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          {
+            "sku": "b",
+            "qty": 2
+          },
+          {
+            "sku": "b",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "b",
+            1
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          {
+            "sku": "10",
+            "qty": 2
+          },
+          {
+            "sku": "2",
+            "qty": 0
+          }
+        ],
+        "expected": [
+          [
+            "10",
+            2
+          ],
+          [
+            "2",
+            0
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "x",
+            "qty": 1
+          },
+          {
+            "sku": "X",
+            "qty": -2
+          },
+          {
+            "sku": "x",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "x",
+            0
+          ],
+          [
+            "X",
+            -2
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "constructor",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "constructor",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "__proto__",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "__proto__",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          {
+            "sku": "",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "",
+            3
+          ]
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  }
+}

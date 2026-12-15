@@ -1,0 +1,432 @@
+{
+  "name": "intervals",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(intervals) {\n    if (!intervals.length) return [];\n\n    intervals.sort((a, b) => a[0][0] - b[0][0]);\n\n    let result = [intervals[0]];\n    for (let i = 1; i < intervals.length; i++) {\n        let last = result[result.length - 1];\n        if (last[1][1] >= intervals[i][0][0]) {\n            last[1][1] = Math.max(last[1][1], intervals[i][1][1]);\n        } else {\n            result.push(intervals[i]);\n        }\n    }\n\n    return result;\n}",
+    "ms": 7021,
+    "tokens": 263,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ],
+        "actual": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            9
+          ]
+        ],
+        "actual": [
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            10,
+            11
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            3
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "actual": [
+          [
+            10,
+            11
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            -2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            -2,
+            3
+          ]
+        ],
+        "actual": [
+          [
+            -2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(intervals) {\n    if (!intervals.length) return [];\n\n    intervals.sort((a, b) => a[0][0] - b[0][0]);\n\n    let result = [intervals[0]];\n    for (let i = 1; i < intervals.length; i++) {\n        let last = result[result.length - 1];\n        if (last[1][1] >= intervals[i][0][0]) {\n            last[1][1] = Math.max(last[1][1], intervals[i][1][1]);\n        } else {\n            result.push(intervals[i]);\n        }\n    }\n\n    return result;\n}\n",
+    "ms": 12422,
+    "tokens": 447,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ],
+        "actual": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            9
+          ]
+        ],
+        "actual": [
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            10,
+            11
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            3
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "actual": [
+          [
+            10,
+            11
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            -2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            -2,
+            3
+          ]
+        ],
+        "actual": [
+          [
+            -2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            4
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "pass": false
+      }
+    ]
+  }
+}

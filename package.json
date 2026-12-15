@@ -1,1 +1,13 @@
-{"name":"swarmlab","version":"0.3.0","private":true,"type":"module","scripts":{"test":"node --test","bench":"bash suite.sh"},"dependencies":{"quickjs-emscripten":"^0.31.0"}}
+{
+  "name": "swarmlab",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bench": "bash suite.sh"
+  },
+  "dependencies": {
+    "quickjs-emscripten": "^0.31.0"
+  }
+}
