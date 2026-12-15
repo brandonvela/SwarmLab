@@ -1,3 +1,4 @@
+import { Agents } from './agents.jsx'
 import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { extended } from './extended.mjs'
@@ -116,7 +117,7 @@ function App() {
     <>
       <header>
         <strong>
-          <i>✳</i> SwarmLab <span>/ 0.4</span>
+          <i>✳</i> SwarmLab <span>/ 0.5</span>
         </strong>
         <small>
           {offline
@@ -129,6 +130,7 @@ function App() {
           · {rows.length}/40
         </small>
       </header>
+      <Agents />
       <h1>Function benchmark</h1>
       <p>
         Local CPU · 20 tasks per model · One repair allowed after a failed

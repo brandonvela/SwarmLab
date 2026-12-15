@@ -10,7 +10,13 @@ const bundle = await build({
   minify: true,
   write: false,
 })
-const data = JSON.stringify({ rows, events: [] }).replaceAll('<', '\\u003c')
+const agents = readdirSync('benchmarks/v05')
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync('benchmarks/v05/' + f)))
+const data = JSON.stringify({ rows, agents, events: [] }).replaceAll(
+  '<',
+  '\\u003c',
+)
 const scripts =
   '<script>window.snapshot=' +
   data +
@@ -18,7 +24,7 @@ const scripts =
   bundle.outputFiles[0].text +
   '</script>'
 writeFileSync(
-  '../SwarmLab-v0.4.html',
+  '../SwarmLab-v0.5.html',
   readFileSync('index.html', 'utf8').replace(
     /<script src="\/app.js"><\/script>/,
     () => scripts,

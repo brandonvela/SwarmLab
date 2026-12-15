@@ -1,9 +1,10 @@
 {
   "name": "swarmlab",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "agents": "bash agents.sh",
     "test": "node --test",
     "bench": "bash trial.sh",
     "bench:v03": "bash suite.sh",

@@ -38,3 +38,10 @@ def trial():
         except json.JSONDecodeError:
             continue
     return dict(id=path.name, events=events[1:], rows=rows)
+
+
+@app.get("/api/agents")
+def agents():
+    folders = [p for p in (root / "runs").glob("agents.*") if p.is_dir()]
+    path = max(folders, key=lambda p: p.stat().st_mtime) if folders else root / "benchmarks/v05"
+    return [json.loads(file.read_text()) for file in sorted(path.glob("*.json"))]
