@@ -1,4 +1,5 @@
 import { cases } from './cases.mjs'
+import { extended } from './extended.mjs'
 import { grade } from './grade.mjs'
 import { writeFileSync } from 'node:fs'
 const model = process.env.MODEL
@@ -33,12 +34,16 @@ async function request(prompt) {
     finish: data.choices[0].finish_reason,
   }
 }
-for (const [name, [spec, examples, hidden]] of Object.entries(cases)) {
+for (const [name, [spec, examples, hidden]] of Object.entries(
+  process.env.EXTENDED ? extended : cases,
+)) {
   const prompt =
     spec + ' Examples [input, expected]: ' + JSON.stringify(examples)
+  console.log('draft', model, name)
   const draft = await request(prompt)
   draft.examples = grade(draft.code, examples)
   const failed = draft.examples.filter((t) => !t.pass)
+  if (failed.length) console.log('repair', model, name)
   const repair = failed.length
     ? await request(
         prompt +
