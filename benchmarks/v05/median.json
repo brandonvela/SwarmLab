@@ -1,0 +1,210 @@
+{
+  "name": "median",
+  "steps": [
+    {
+      "role": "tester",
+      "model": "llama3.2",
+      "output": "[\n  [1, 2, 3, 4, 5],\n  [1, 2, 3],\n  []]",
+      "ms": 1886,
+      "tokens": 122
+    },
+    {
+      "role": "planner",
+      "model": "qwen3:8b",
+      "output": "Plan: Sort array, check length. For even, average middle two; for odd, pick middle. Return null for empty. Edge cases: empty array, single element, even length with even numbers.",
+      "ms": 4733,
+      "tokens": 135
+    },
+    {
+      "role": "coder",
+      "model": "qwen3:8b",
+      "output": "function solve(input) {\n    if (input.length === 0) return null;\n    input.sort((a, b) => a - b);\n    const mid = Math.floor(input.length / 2);\n    if (input.length % 2 === 1) {\n        return input[mid];\n    } else {\n        return (input[mid - 1] + input[mid]) / 2;\n    }\n}",
+      "ms": 7871,
+      "tokens": 217
+    },
+    {
+      "role": "reviewer",
+      "model": "qwen3:8b",
+      "output": "PASS The code correctly calculates the median by sorting the array, finding the middle index, and returning the middle element for odd lengths or the average of the two middle elements for even lengths. It also returns null for an empty input.",
+      "ms": 6796,
+      "tokens": 230
+    }
+  ],
+  "stage": "complete",
+  "tests": [
+    [
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      3
+    ],
+    [
+      [
+        1,
+        2,
+        3
+      ],
+      2
+    ],
+    [
+      [],
+      null
+    ]
+  ],
+  "code": "function solve(input) {\n    if (input.length === 0) return null;\n    input.sort((a, b) => a - b);\n    const mid = Math.floor(input.length / 2);\n    if (input.length % 2 === 1) {\n        return input[mid];\n    } else {\n        return (input[mid - 1] + input[mid]) / 2;\n    }\n}",
+  "checks": [
+    {
+      "input": [
+        2,
+        3,
+        2
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "input": [
+        1,
+        1,
+        4
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "input": [],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "before": [
+    {
+      "input": [],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "expected": -0.5,
+      "actual": -0.5,
+      "pass": true
+    },
+    {
+      "input": [
+        10,
+        2,
+        10,
+        2
+      ],
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "input": [
+        1,
+        3,
+        2,
+        2,
+        5
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "input": [],
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "expected": -0.5,
+      "actual": -0.5,
+      "pass": true
+    },
+    {
+      "input": [
+        10,
+        2,
+        10,
+        2
+      ],
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "input": [
+        1,
+        3,
+        2,
+        2,
+        5
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "overlap": 1
+}

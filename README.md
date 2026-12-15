@@ -1,5 +1,21 @@
 # SwarmLab
 
+[![Benchmark tests](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml/badge.svg)](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml)
+
+## v0.5 · Can generated tests catch a bad draft?
+
+Run `npm run agents` after installing the dependencies and local models described below. Start `npm run dashboard` separately to watch the pilot. The original 20-task trial is still available with `npm run bench`. The pilot runs three selected tasks and writes JSON traces and candidate source as .js.txt under runs/. The dashboard shows the latest run, while `npm run snapshot` exports the archived trials.
+
+Llama 3.2 proposes edge inputs. The runner validates them and computes expected answers with independent JavaScript reference functions. Qwen3 8B handles planning, coding, review and at most one repair in separate sequential calls. This is fixed role assignment on a single CPU host. A repair replaces the draft only if it passes all public and generated examples. The five benchmark checks run after selection.
+
+| Task | Archived v0.4 Qwen | Planned draft | After review | Final excluding overlaps |
+| --- | ---: | ---: | ---: | ---: |
+| [Deduplication](benchmarks/v05/dedupe.json) | 1/5 | 5/5 | 5/5 | 5/5 |
+| [Unique words](benchmarks/v05/words.json) | 3/5 | 4/5 | 5/5 | 4/4 |
+| [Median](benchmarks/v05/median.json) | 5/5 | 5/5 | 5/5 | 4/4 |
+
+The tester independently produced two benchmark inputs, whitespace-only text and an empty list. The reviewer caught a whitespace bug, but that improvement was on an overlapping input. On the remaining 13 checks the draft and final answer both passed 13, compared with 8 for the archived baseline. Tasks were selected after seeing previous results and prompts changed, so this pilot cannot isolate the effect of extra agents. Use `npm test` to replay the pilot and verify candidate selection without running models.
+
 **Can a second attempt fix a coding agent's mistakes?** Run two local models on the same JavaScript functions, follow each draft and repair in a React dashboard, and replay every result without model weights.
 
 ## v0.4 · 20 functions, 100 hidden checks per model

@@ -1,0 +1,143 @@
+{
+  "name": "words",
+  "steps": [
+    {
+      "role": "tester",
+      "model": "llama3.2",
+      "output": "[\n  \"hello world\",\n  \"a single word\",\n  \"   \"\n]",
+      "ms": 960,
+      "tokens": 97
+    },
+    {
+      "role": "planner",
+      "model": "qwen3:8b",
+      "output": "Split input on whitespace, convert to lowercase, count distinct elements. Edge cases: empty input (0), all same words (1), mixed case words.",
+      "ms": 3983,
+      "tokens": 110
+    },
+    {
+      "role": "coder",
+      "model": "qwen3:8b",
+      "output": "function solve(input) {\n    if (input === '') return 0;\n    const words = input.toLowerCase().split(/\\s+/);\n    const uniqueWords = new Set(words);\n    return uniqueWords.size;\n}",
+      "ms": 5061,
+      "tokens": 151
+    },
+    {
+      "role": "reviewer",
+      "model": "qwen3:8b",
+      "output": "FIX The code counts empty string as a word when input is only whitespace, leading to incorrect result.",
+      "ms": 5275,
+      "tokens": 164
+    },
+    {
+      "role": "repair",
+      "model": "qwen3:8b",
+      "output": "function solve(input) {\n    if (input === '') return 0;\n    const words = input.toLowerCase().split(/\\s+/).filter(word => word.length > 0);\n    const uniqueWords = new Set(words);\n    return uniqueWords.size;\n}",
+      "ms": 8110,
+      "tokens": 249
+    }
+  ],
+  "stage": "complete",
+  "tests": [
+    [
+      "a single word",
+      3
+    ],
+    [
+      "   ",
+      0
+    ]
+  ],
+  "code": "function solve(input) {\n    if (input === '') return 0;\n    const words = input.toLowerCase().split(/\\s+/).filter(word => word.length > 0);\n    const uniqueWords = new Set(words);\n    return uniqueWords.size;\n}",
+  "checks": [
+    {
+      "input": "hello world",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "input": "a b a",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "input": "a single word",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "input": "   ",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "before": [
+    {
+      "input": "",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": "   ",
+      "expected": 0,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "input": "Hello HELLO",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "input": "foo\tbar  baz",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "input": "x x y x",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "after": [
+    {
+      "input": "",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": "   ",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "input": "Hello HELLO",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "input": "foo\tbar  baz",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "input": "x x y x",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "overlap": 1
+}
