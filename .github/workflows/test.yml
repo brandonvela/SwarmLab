@@ -1,0 +1,25 @@
+name: Benchmark tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest dashboard_test
+      - run: node results.mjs
+      - run: node replay.mjs
+      - run: node_modules/.bin/esbuild app.jsx --bundle --minify --outfile=runs/app.js
