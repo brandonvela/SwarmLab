@@ -1,0 +1,179 @@
+{
+  "name": "inventory",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const result = [];\n    const map = new Map();\n\n    for (const event of input) {\n        const { sku, qty } = event;\n        if (!map.has(sku)) {\n            map.set(sku, qty);\n            result.push([sku, qty]);\n        } else {\n            const total = map.get(sku) + qty;\n            map.set(sku, total);\n            const index = result.findIndex(item => item[0] === sku);\n            result[index][1] = total;\n        }\n    }\n\n    return result;\n}",
+    "ms": 10218,
+    "tokens": 231,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          {
+            "sku": "b",
+            "qty": 2
+          },
+          {
+            "sku": "b",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "b",
+            1
+          ]
+        ],
+        "actual": [
+          [
+            "b",
+            1
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          {
+            "sku": "10",
+            "qty": 2
+          },
+          {
+            "sku": "2",
+            "qty": 0
+          }
+        ],
+        "expected": [
+          [
+            "10",
+            2
+          ],
+          [
+            "2",
+            0
+          ]
+        ],
+        "actual": [
+          [
+            "10",
+            2
+          ],
+          [
+            "2",
+            0
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "input": [
+          {
+            "sku": "x",
+            "qty": 1
+          },
+          {
+            "sku": "X",
+            "qty": -2
+          },
+          {
+            "sku": "x",
+            "qty": -1
+          }
+        ],
+        "expected": [
+          [
+            "x",
+            0
+          ],
+          [
+            "X",
+            -2
+          ]
+        ],
+        "actual": [
+          [
+            "x",
+            0
+          ],
+          [
+            "X",
+            -2
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "input": [
+          {
+            "sku": "constructor",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "constructor",
+            3
+          ]
+        ],
+        "actual": [
+          [
+            "constructor",
+            3
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "input": [
+          {
+            "sku": "__proto__",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "__proto__",
+            3
+          ]
+        ],
+        "actual": [
+          [
+            "__proto__",
+            3
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "input": [
+          {
+            "sku": "",
+            "qty": 3
+          }
+        ],
+        "expected": [
+          [
+            "",
+            3
+          ]
+        ],
+        "actual": [
+          [
+            "",
+            3
+          ]
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

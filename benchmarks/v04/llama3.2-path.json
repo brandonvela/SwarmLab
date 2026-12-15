@@ -1,0 +1,216 @@
+{
+  "name": "path",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    let stack = [];\n    let result = [];\n    for (let path of input) {\n        let parts = path.split('/');\n        for (let part of parts) {\n            if (part === '..') {\n                if (stack.length > 0) {\n                    stack.pop();\n                }\n            } else if (part !== '' && part !== '.') {\n                stack.push(part);\n            }\n        }\n        result.push('/' + stack.join('/'));\n    }\n    return result;\n}\n",
+    "ms": 3915,
+    "tokens": 218,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "/a/../b",
+        "expected": "/b",
+        "actual": [
+          "/",
+          "/a",
+          "/a",
+          "/a",
+          "/a",
+          "/a",
+          "/a/b"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/a//b/",
+        "expected": "/a/b",
+        "actual": [
+          "/",
+          "/a",
+          "/a",
+          "/a",
+          "/a/b",
+          "/a/b"
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": "/",
+        "expected": "/",
+        "actual": [
+          "/"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/../../c",
+        "expected": "/c",
+        "actual": [
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/c"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/x/./z",
+        "expected": "/x/z",
+        "actual": [
+          "/",
+          "/x",
+          "/x",
+          "/x",
+          "/x",
+          "/x/z"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/a/b/../..",
+        "expected": "/",
+        "actual": [
+          "/",
+          "/a",
+          "/a",
+          "/a/b",
+          "/a/b",
+          "/a/b",
+          "/a/b",
+          "/a/b",
+          "/a/b",
+          "/a/b"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/.git/...",
+        "expected": "/.git/...",
+        "actual": [
+          "/",
+          "/",
+          "/g",
+          "/g/i",
+          "/g/i/t",
+          "/g/i/t",
+          "/g/i/t",
+          "/g/i/t",
+          "/g/i/t"
+        ],
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    let result = [];\n    for (let path of input) {\n        let stack = [];\n        let parts = path.split('/');\n        for (let part of parts) {\n            if (part === '..') {\n                if (stack.length > 0) {\n                    stack.pop();\n                }\n            } else if (part !== '' && part !== '.') {\n                stack.push(part);\n            }\n        }\n        let normalizedPath = '/' + stack.join('/');\n        if (normalizedPath === '') {\n            result.push('/');\n        } else {\n            result.push(normalizedPath);\n        }\n    }\n    return result;\n}\n",
+    "ms": 5667,
+    "tokens": 428,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "/a/../b",
+        "expected": "/b",
+        "actual": [
+          "/",
+          "/a",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/b"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/a//b/",
+        "expected": "/a/b",
+        "actual": [
+          "/",
+          "/a",
+          "/",
+          "/",
+          "/b",
+          "/"
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": "/",
+        "expected": "/",
+        "actual": [
+          "/"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/../../c",
+        "expected": "/c",
+        "actual": [
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/c"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/x/./z",
+        "expected": "/x/z",
+        "actual": [
+          "/",
+          "/x",
+          "/",
+          "/",
+          "/",
+          "/z"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/a/b/../..",
+        "expected": "/",
+        "actual": [
+          "/",
+          "/a",
+          "/",
+          "/b",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/"
+        ],
+        "pass": false
+      },
+      {
+        "input": "/.git/...",
+        "expected": "/.git/...",
+        "actual": [
+          "/",
+          "/",
+          "/g",
+          "/i",
+          "/t",
+          "/",
+          "/",
+          "/",
+          "/"
+        ],
+        "pass": false
+      }
+    ]
+  }
+}

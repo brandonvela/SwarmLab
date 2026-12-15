@@ -1,0 +1,57 @@
+{
+  "name": "path",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const parts = input.split('/');\n    const stack = [];\n    for (const part of parts) {\n        if (part === '.' || part === '') continue;\n        if (part === '..') {\n            if (stack.length > 0) stack.pop();\n        } else {\n            stack.push(part);\n        }\n    }\n    const result = stack.length === 0 ? '/' : '/' + stack.join('/');\n    return result;\n}",
+    "ms": 8503,
+    "tokens": 186,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "/a/../b",
+        "expected": "/b",
+        "actual": "/b",
+        "pass": true
+      },
+      {
+        "input": "/a//b/",
+        "expected": "/a/b",
+        "actual": "/a/b",
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "/",
+        "expected": "/",
+        "actual": "/",
+        "pass": true
+      },
+      {
+        "input": "/../../c",
+        "expected": "/c",
+        "actual": "/c",
+        "pass": true
+      },
+      {
+        "input": "/x/./z",
+        "expected": "/x/z",
+        "actual": "/x/z",
+        "pass": true
+      },
+      {
+        "input": "/a/b/../..",
+        "expected": "/",
+        "actual": "/",
+        "pass": true
+      },
+      {
+        "input": "/.git/...",
+        "expected": "/.git/...",
+        "actual": "/.git/...",
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

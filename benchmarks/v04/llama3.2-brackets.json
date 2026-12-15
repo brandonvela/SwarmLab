@@ -1,0 +1,57 @@
+{
+  "name": "brackets",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    let stack = [];\n    for (let char of input) {\n        if (['(', '[', '{'].includes(char)) {\n            stack.push(char);\n        } else if ([')', ']', '}'].includes(char)) {\n            if (stack.length === 0) return false;\n            let top = stack.pop();\n            if ((char === ')' && top !== '(') ||\n                (char === ']' && top !== '[') ||\n                (char === '}' && top !== '{')) return false;\n        }\n    }\n    return stack.length === 0;\n}\n",
+    "ms": 4015,
+    "tokens": 218,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "([])",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "(]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "([)]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "input": "a(b)c",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "input": "{{}",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

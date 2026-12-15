@@ -1,0 +1,150 @@
+{
+  "name": "pagination",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    return input.reduce((acc, [totalItems, pageSize]) => acc + Math.ceil(totalItems / pageSize), 0);\n}",
+    "ms": 1264,
+    "tokens": 131,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          9,
+          4
+        ],
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          6,
+          2
+        ],
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          0,
+          4
+        ],
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          10
+        ],
+        "expected": 1,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          100,
+          10
+        ],
+        "expected": 10,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          101,
+          10
+        ],
+        "expected": 11,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          12,
+          1
+        ],
+        "expected": 12,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    return input.reduce((acc, [totalItems, pageSize]) => acc + Math.ceil(totalItems / pageSize), 0);\n}\n",
+    "ms": 1822,
+    "tokens": 223,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          9,
+          4
+        ],
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          6,
+          2
+        ],
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          0,
+          4
+        ],
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          10
+        ],
+        "expected": 1,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          100,
+          10
+        ],
+        "expected": 10,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          101,
+          10
+        ],
+        "expected": 11,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": [
+          12,
+          1
+        ],
+        "expected": 12,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  }
+}

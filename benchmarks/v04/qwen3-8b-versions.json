@@ -1,0 +1,78 @@
+{
+  "name": "versions",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const [a, b] = input;\n    const partsA = a.split('.').map(Number);\n    const partsB = b.split('.').map(Number);\n    \n    const maxLength = Math.max(partsA.length, partsB.length);\n    \n    for (let i = 0; i < maxLength; i++) {\n        const numA = partsA[i] || 0;\n        const numB = partsB[i] || 0;\n        \n        if (numA < numB) return -1;\n        if (numA > numB) return 1;\n    }\n    \n    return 0;\n}",
+    "ms": 13101,
+    "tokens": 248,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          "1.10",
+          "1.2"
+        ],
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": [
+          "2",
+          "2.0"
+        ],
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          "0.0.1",
+          "0.1"
+        ],
+        "expected": -1,
+        "actual": -1,
+        "pass": true
+      },
+      {
+        "input": [
+          "3.0.1",
+          "3"
+        ],
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": [
+          "01.02",
+          "1.2"
+        ],
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "input": [
+          "10",
+          "2.99"
+        ],
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": [
+          "1",
+          "1.0.0.1"
+        ],
+        "expected": -1,
+        "actual": -1,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

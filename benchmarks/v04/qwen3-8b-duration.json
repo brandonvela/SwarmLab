@@ -1,0 +1,108 @@
+{
+  "name": "duration",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const totalSeconds = input;\n    const hours = Math.floor(totalSeconds / 3600);\n    const remainingSeconds = totalSeconds % 3600;\n    const minutes = Math.floor(remainingSeconds / 60);\n    const seconds = remainingSeconds % 60;\n    return String.padStart(hours, 2, '0') + ':' + String.padStart(minutes, 2, '0') + ':' + String.padStart(seconds, 2, '0');\n}",
+    "ms": 8833,
+    "tokens": 209,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": 65,
+        "expected": "00:01:05",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3601,
+        "expected": "01:00:01",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": 0,
+        "expected": "00:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 59,
+        "expected": "00:00:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 86400,
+        "expected": "24:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 360000,
+        "expected": "100:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3599,
+        "expected": "00:59:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    const totalSeconds = input;\n    const hours = Math.floor(totalSeconds / 3600);\n    const remainingSeconds = totalSeconds % 3600;\n    const minutes = Math.floor(remainingSeconds / 60);\n    const seconds = remainingSeconds % 60;\n    return String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');\n}",
+    "ms": 13909,
+    "tokens": 387,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": 65,
+        "expected": "00:01:05",
+        "actual": "00:01:05",
+        "pass": true
+      },
+      {
+        "input": 3601,
+        "expected": "01:00:01",
+        "actual": "01:00:01",
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": 0,
+        "expected": "00:00:00",
+        "actual": "00:00:00",
+        "pass": true
+      },
+      {
+        "input": 59,
+        "expected": "00:00:59",
+        "actual": "00:00:59",
+        "pass": true
+      },
+      {
+        "input": 86400,
+        "expected": "24:00:00",
+        "actual": "24:00:00",
+        "pass": true
+      },
+      {
+        "input": 360000,
+        "expected": "100:00:00",
+        "actual": "100:00:00",
+        "pass": true
+      },
+      {
+        "input": 3599,
+        "expected": "00:59:59",
+        "actual": "00:59:59",
+        "pass": true
+      }
+    ]
+  }
+}

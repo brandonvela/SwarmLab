@@ -1,5 +1,44 @@
 # SwarmLab
 
+**Can a second attempt fix a coding agent's mistakes?** Run two local models on the same JavaScript functions, follow each draft and repair in a React dashboard, and replay every result without model weights.
+
+## v0.4 · 20 functions, 100 hidden checks per model
+
+| Policy | Solved | Hidden checks | Calls | Tokens | Request time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Llama 3.2 | 4/20 | 33 → 33 | 34 | 8,475 | 128.0 s |
+| Qwen3 8B | 14/20 | 79 → 84 | 24 | 4,804 | 184.7 s |
+| Llama draft → Qwen on example failure (simulated) | 14/20 | 33 → 88 | 36 | 6,997 | 197.2 s |
+
+The fallback policy reuses recorded responses. Its timing is a sum of recorded requests, excluding model swaps. It gained four checks over Qwen alone but solved no additional tasks and used more time and tokens. The two tokenizers differ.
+
+Qwen fixed a call to a nonexistent static String.padStart method in [duration](benchmarks/v04/qwen3-8b-duration.json). Llama passed all five [deduplication checks](benchmarks/v04/llama3.2-dedupe.json) while Qwen treated a flat array as a batch. Neither model solved interval merging with the one-unit gap check now included. This run changed the test set from v0.3. Each model was sampled once per task, so treat these as observations on this suite.
+
+## Try it without a model
+
+Use Node.js 22+ and npm. The [archived traces](benchmarks/v04) include code, timings, and test outcomes. The snapshot command writes a self-contained HTML file to the parent folder.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run replay
+npm run snapshot
+```
+
+## Live dashboard
+
+Use Python 3.11+ with the dependencies in requirements.txt. The read-only FastAPI server listens on 127.0.0.1:8040. React polls every two seconds. Select a model, filter failures, and expand a row to compare drafts with repairs. Archived data is used until a local trial exists.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+PYTHON="$PWD/.venv/bin/python" npm run dashboard
+```
+
+In another terminal, run `npm run bench` for a new 20-task comparison. See the macOS launcher prerequisites below. Trial data stays in runs/. Use `node replay.mjs runs/trial.NAME` or `node snapshot.mjs runs/trial.NAME` with the printed folder for a specific completed trial. The [task definitions](extended.mjs) include reference functions for new cases. Only examples and task descriptions are sent to the models.
+
+## Earlier study · v0.3
+
 A local benchmark for coding agents. How much does a second attempt help when a model can see failing examples but cannot see the grader's other cases?
 
 SwarmLab asks a model to write a complete JavaScript function, runs two examples, and offers one repair only if an example fails. It scores both attempts against the same five withheld cases per task. Every response is saved so you can reproduce the grading without downloading model weights.
@@ -38,7 +77,7 @@ Open **functions.html** locally and expand a draft or repair to inspect the code
 The tested setup uses an M1 Pro with 16 GiB of memory and Ollama.app with its bundled llama-server executable. The launcher expects the default Ollama model directory and installed llama3.2:latest and qwen3:8b weights. It uses loopback port 18472 and runs one CPU model at a time. Other installations may need changes to [run.sh](run.sh).
 
 ```sh
-npm run bench
+npm run bench:v03
 ```
 
 The run writes JSON to a new folder under runs/ and replaces functions.html. Restore the archived comparison with `node results.mjs`. Both models use temperature 0, a 2,048-token context, thinking disabled and a 480-token response cap. The model IDs in this trial were a80c4f17acd5 and 500a1f067a9f.

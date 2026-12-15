@@ -1,0 +1,230 @@
+{
+  "name": "windows",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    let result = [];\n    let windowSum = 0;\n    let windowStart = 0;\n    let values = input[0].values;\n    let k = input[0].k;\n    \n    if (k > values.length) return result;\n    \n    for (let windowEnd = 0; windowEnd < values.length; windowEnd++) {\n        windowSum += values[windowEnd];\n        \n        if (windowEnd >= k - 1) {\n            result.push(windowSum);\n            windowSum -= values[windowStart];\n            windowStart++;\n        }\n    }\n    \n    return result;\n}",
+    "ms": 5168,
+    "tokens": 264,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "k": 2
+        },
+        "expected": [
+          3,
+          5
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            5
+          ],
+          "k": 2
+        },
+        "expected": [],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": {
+          "values": [],
+          "k": 1
+        },
+        "expected": [],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            -2,
+            0,
+            3
+          ],
+          "k": 1
+        },
+        "expected": [
+          -2,
+          0,
+          3
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            3,
+            -4,
+            2
+          ],
+          "k": 3
+        },
+        "expected": [
+          1
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "k": 2
+        },
+        "expected": [
+          0,
+          0
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            -3,
+            4,
+            5
+          ],
+          "k": 3
+        },
+        "expected": [
+          0,
+          3,
+          6
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    let result = [];\n    let windowSum = 0;\n    let windowStart = 0;\n    let values = input[0].values;\n    let k = input[0].k;\n    \n    if (k > values.length) return result;\n    \n    for (let windowEnd = 0; windowEnd < values.length; windowEnd++) {\n        windowSum += values[windowEnd];\n        \n        if (windowEnd >= k - 1) {\n            result.push(windowSum);\n            windowSum -= values[windowStart];\n            windowStart++;\n        }\n    }\n    \n    return result;\n}\n",
+    "ms": 7628,
+    "tokens": 467,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "k": 2
+        },
+        "expected": [
+          3,
+          5
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            5
+          ],
+          "k": 2
+        },
+        "expected": [],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": {
+          "values": [],
+          "k": 1
+        },
+        "expected": [],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            -2,
+            0,
+            3
+          ],
+          "k": 1
+        },
+        "expected": [
+          -2,
+          0,
+          3
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            3,
+            -4,
+            2
+          ],
+          "k": 3
+        },
+        "expected": [
+          1
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "k": 2
+        },
+        "expected": [
+          0,
+          0
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            -3,
+            4,
+            5
+          ],
+          "k": 3
+        },
+        "expected": [
+          0,
+          3,
+          6
+        ],
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  }
+}

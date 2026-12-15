@@ -1,0 +1,78 @@
+{
+  "name": "pagination",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const [totalItems, pageSize] = input;\n    return totalItems === 0 ? 0 : Math.ceil(totalItems / pageSize);\n}",
+    "ms": 3178,
+    "tokens": 116,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          9,
+          4
+        ],
+        "expected": 3,
+        "actual": 3,
+        "pass": true
+      },
+      {
+        "input": [
+          6,
+          2
+        ],
+        "expected": 3,
+        "actual": 3,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          0,
+          4
+        ],
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "input": [
+          1,
+          10
+        ],
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": [
+          100,
+          10
+        ],
+        "expected": 10,
+        "actual": 10,
+        "pass": true
+      },
+      {
+        "input": [
+          101,
+          10
+        ],
+        "expected": 11,
+        "actual": 11,
+        "pass": true
+      },
+      {
+        "input": [
+          12,
+          1
+        ],
+        "expected": 12,
+        "actual": 12,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

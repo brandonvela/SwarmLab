@@ -1,0 +1,305 @@
+{
+  "name": "intersection",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(arrays) {\n    let set = new Set();\n    for (let array of arrays) {\n        for (let num of array) {\n            set.add(num);\n        }\n    }\n    let result = [];\n    for (let num of arrays[0]) {\n        if (set.has(num)) {\n            result.push(num);\n            set.delete(num);\n        }\n    }\n    return result;\n}",
+    "ms": 2902,
+    "tokens": 206,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            10,
+            2,
+            10,
+            2
+          ]
+        ],
+        "expected": [
+          2
+        ],
+        "actual": [
+          2,
+          3
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            2,
+            2,
+            5
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1,
+          4
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          [],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          [
+            0
+          ],
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "expected": [],
+        "actual": [
+          0
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            -1,
+            -1,
+            0,
+            1
+          ],
+          []
+        ],
+        "expected": [],
+        "actual": [
+          -1,
+          0,
+          1
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            10,
+            2,
+            10,
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "expected": [],
+        "actual": [
+          10,
+          2
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            3,
+            2,
+            2,
+            5
+          ],
+          [
+            -1,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1,
+          3,
+          2,
+          5
+        ],
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(arrays) {\n    let set = new Set();\n    for (let array of arrays) {\n        for (let num of array) {\n            set.add(num);\n        }\n    }\n    let result = [];\n    for (let num of arrays[0]) {\n        if (set.has(num) && set.size > 1) {\n            result.push(num);\n            set.delete(num);\n        }\n    }\n    return result;\n}\n",
+    "ms": 4139,
+    "tokens": 374,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            10,
+            2,
+            10,
+            2
+          ]
+        ],
+        "expected": [
+          2
+        ],
+        "actual": [
+          2,
+          3
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            2,
+            2,
+            5
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1,
+          4
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [
+          [],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          [
+            0
+          ],
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "expected": [],
+        "actual": [
+          0
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            -1,
+            -1,
+            0,
+            1
+          ],
+          []
+        ],
+        "expected": [],
+        "actual": [
+          -1,
+          0
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            10,
+            2,
+            10,
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "expected": [],
+        "actual": [
+          10,
+          2
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          [
+            1,
+            3,
+            2,
+            2,
+            5
+          ],
+          [
+            -1,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "actual": [
+          1,
+          3,
+          2,
+          5
+        ],
+        "pass": false
+      }
+    ]
+  }
+}

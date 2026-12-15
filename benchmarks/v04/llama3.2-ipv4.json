@@ -1,0 +1,57 @@
+{
+  "name": "ipv4",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    const parts = input.split('.');\n    for (let i = 0; i < parts.length; i++) {\n        const part = parseInt(parts[i]);\n        if (isNaN(part) || part < 0 || part > 255 || (i > 0 && part.toString().length > 1)) {\n            return false;\n        }\n    }\n    return true;\n}",
+    "ms": 2806,
+    "tokens": 193,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "1.2.3.4",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "256.1.1.1",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "0.0.0.0",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "1.02.3.4",
+        "expected": false,
+        "actual": true,
+        "pass": false
+      },
+      {
+        "input": "255.255.255.255",
+        "expected": true,
+        "actual": false,
+        "pass": false
+      },
+      {
+        "input": "1.2.3",
+        "expected": false,
+        "actual": true,
+        "pass": false
+      },
+      {
+        "input": "1..2.3",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

@@ -1,0 +1,134 @@
+{
+  "name": "windows",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const values = input.values;\n    const k = input.k;\n    const result = [];\n    if (k > values.length) return result;\n    let sum = 0;\n    for (let i = 0; i < k; i++) {\n        sum += values[i];\n    }\n    result.push(sum);\n    for (let i = k; i < values.length; i++) {\n        sum += values[i] - values[i - k];\n        result.push(sum);\n    }\n    return result;\n}",
+    "ms": 10157,
+    "tokens": 227,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "k": 2
+        },
+        "expected": [
+          3,
+          5
+        ],
+        "actual": [
+          3,
+          5
+        ],
+        "pass": true
+      },
+      {
+        "input": {
+          "values": [
+            5
+          ],
+          "k": 2
+        },
+        "expected": [],
+        "actual": [],
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": {
+          "values": [],
+          "k": 1
+        },
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": {
+          "values": [
+            -2,
+            0,
+            3
+          ],
+          "k": 1
+        },
+        "expected": [
+          -2,
+          0,
+          3
+        ],
+        "actual": [
+          -2,
+          0,
+          3
+        ],
+        "pass": true
+      },
+      {
+        "input": {
+          "values": [
+            3,
+            -4,
+            2
+          ],
+          "k": 3
+        },
+        "expected": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "pass": true
+      },
+      {
+        "input": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "k": 2
+        },
+        "expected": [
+          0,
+          0
+        ],
+        "actual": [
+          0,
+          0
+        ],
+        "pass": true
+      },
+      {
+        "input": {
+          "values": [
+            1,
+            2,
+            -3,
+            4,
+            5
+          ],
+          "k": 3
+        },
+        "expected": [
+          0,
+          3,
+          6
+        ],
+        "actual": [
+          0,
+          3,
+          6
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

@@ -1,0 +1,108 @@
+{
+  "name": "duration",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    let [seconds, expected] = input;\n    let hours = Math.floor(seconds / 3600);\n    let minutes = Math.floor((seconds % 3600) / 60);\n    let secs = seconds % 60;\n    return `${padZero(hours)}:${padZero(minutes)}:${padZero(secs)}`;\n}\n\nfunction padZero(num) {\n    return (num < 10 ? '0' : '') + num;\n}",
+    "ms": 3713,
+    "tokens": 205,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": 65,
+        "expected": "00:01:05",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3601,
+        "expected": "01:00:01",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": 0,
+        "expected": "00:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 59,
+        "expected": "00:00:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 86400,
+        "expected": "24:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 360000,
+        "expected": "100:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3599,
+        "expected": "00:59:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    let [seconds, expected] = input;\n    let hours = Math.floor(seconds / 3600);\n    let minutes = Math.floor((seconds % 3600) / 60);\n    let secs = seconds % 60;\n    return `${padZero(hours)}:${padZero(minutes)}:${padZero(secs)}`;\n}\n\nfunction padZero(num) {\n    return num < 10 ? '0' + num : num;\n}\n",
+    "ms": 4515,
+    "tokens": 365,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": 65,
+        "expected": "00:01:05",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3601,
+        "expected": "01:00:01",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": 0,
+        "expected": "00:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 59,
+        "expected": "00:00:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 86400,
+        "expected": "24:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 360000,
+        "expected": "100:00:00",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": 3599,
+        "expected": "00:59:59",
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  }
+}

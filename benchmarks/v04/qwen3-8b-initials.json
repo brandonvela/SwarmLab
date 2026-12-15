@@ -1,0 +1,57 @@
+{
+  "name": "initials",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    return input.split(' ').map(word => word.charAt(0).toUpperCase()).join('');\n}",
+    "ms": 2375,
+    "tokens": 99,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "hello world",
+        "expected": "HW",
+        "actual": "HW",
+        "pass": true
+      },
+      {
+        "input": "a b a",
+        "expected": "ABA",
+        "actual": "ABA",
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "pass": true
+      },
+      {
+        "input": "   ",
+        "expected": "",
+        "actual": "",
+        "pass": true
+      },
+      {
+        "input": "Hello HELLO",
+        "expected": "HH",
+        "actual": "HH",
+        "pass": true
+      },
+      {
+        "input": "foo\tbar  baz",
+        "expected": "FBB",
+        "actual": "FB",
+        "pass": false
+      },
+      {
+        "input": "x x y x",
+        "expected": "XXYX",
+        "actual": "XXYX",
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

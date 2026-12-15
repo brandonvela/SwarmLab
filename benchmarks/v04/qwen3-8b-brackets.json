@@ -1,0 +1,57 @@
+{
+  "name": "brackets",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const stack = [];\n    const brackets = { ')': '(', ']': '[', '}': '{' };\n\n    for (const char of input) {\n        if (char in brackets) {\n            const top = stack.pop();\n            if (top !== brackets[char]) return false;\n        } else if (['(', '[', '{'].includes(char)) {\n            stack.push(char);\n        }\n    }\n\n    return stack.length === 0;\n}",
+    "ms": 7147,
+    "tokens": 170,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "([])",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "(]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "([)]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "input": "a(b)c",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "input": "]",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "input": "{{}",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

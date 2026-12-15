@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "bench": "bash suite.sh"
+    "bench": "bash trial.sh",
+    "bench:v03": "bash suite.sh",
+    "dashboard": "bash dashboard.sh",
+    "snapshot": "node snapshot.mjs",
+    "replay": "node replay.mjs"
   },
   "dependencies": {
     "esbuild": "^0.25.12",

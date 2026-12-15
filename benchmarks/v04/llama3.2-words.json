@@ -1,0 +1,108 @@
+{
+  "name": "words",
+  "model": "llama3.2",
+  "draft": {
+    "code": "function solve(input) {\n    return new Set(input.map(word => word.toLowerCase().replace(/\\s+/g, ' '))).size;\n}",
+    "ms": 2028,
+    "tokens": 118,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "hello world",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "a b a",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "   ",
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "Hello HELLO",
+        "expected": 1,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "foo\tbar  baz",
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "x x y x",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    return new Set(input.map(word => word.replace(/\\s+/g, ' ').toLowerCase())).size;\n}\n",
+    "ms": 1722,
+    "tokens": 204,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "hello world",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "a b a",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "   ",
+        "expected": 0,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "Hello HELLO",
+        "expected": 1,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "foo\tbar  baz",
+        "expected": 3,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      },
+      {
+        "input": "x x y x",
+        "expected": 2,
+        "error": "Exception, invalid syntax or resource limit",
+        "pass": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "words",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const words = input.split(/\\s+/);\n    const uniqueWords = new Set();\n    for (const word of words) {\n        uniqueWords.add(word.toLowerCase());\n    }\n    return uniqueWords.size;\n}\n",
+    "ms": 4685,
+    "tokens": 124,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": "hello world",
+        "expected": 2,
+        "actual": 2,
+        "pass": true
+      },
+      {
+        "input": "a b a",
+        "expected": 2,
+        "actual": 2,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": 0,
+        "actual": 1,
+        "pass": false
+      },
+      {
+        "input": "   ",
+        "expected": 0,
+        "actual": 1,
+        "pass": false
+      },
+      {
+        "input": "Hello HELLO",
+        "expected": 1,
+        "actual": 1,
+        "pass": true
+      },
+      {
+        "input": "foo\tbar  baz",
+        "expected": 3,
+        "actual": 3,
+        "pass": true
+      },
+      {
+        "input": "x x y x",
+        "expected": 2,
+        "actual": 2,
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

@@ -1,0 +1,264 @@
+{
+  "name": "balances",
+  "model": "qwen3:8b",
+  "draft": {
+    "code": "function solve(input) {\n    const result = [];\n    for (let i = 0; i < input.length; i++) {\n        const transactions = input[i];\n        let balance = 0;\n        const balances = [];\n        for (let j = 0; j < transactions.length; j++) {\n            balance += transactions[j];\n            balances.push(balance);\n        }\n        result.push(balances);\n    }\n    return result;\n}",
+    "ms": 8528,
+    "tokens": 183,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          2,
+          3,
+          2
+        ],
+        "expected": [
+          2,
+          5,
+          7
+        ],
+        "actual": [
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          1,
+          4
+        ],
+        "expected": [
+          1,
+          2,
+          6
+        ],
+        "actual": [
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          0
+        ],
+        "expected": [
+          0
+        ],
+        "actual": [
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "expected": [
+          -1,
+          -2,
+          -2,
+          -1
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          10,
+          2,
+          10,
+          2
+        ],
+        "expected": [
+          10,
+          12,
+          22,
+          24
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          3,
+          2,
+          2,
+          5
+        ],
+        "expected": [
+          1,
+          4,
+          6,
+          8,
+          13
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      }
+    ]
+  },
+  "repair": {
+    "code": "function solve(input) {\n    const result = [];\n    for (let i = 0; i < input.length; i++) {\n        const transactions = input[i];\n        let balance = 0;\n        const balances = [];\n        for (let j = 0; j < transactions.length; j++) {\n            balance += transactions[j];\n            balances.push(balance);\n        }\n        result.push(balances);\n    }\n    return result;\n}",
+    "ms": 10537,
+    "tokens": 333,
+    "finish": "stop",
+    "examples": [
+      {
+        "input": [
+          2,
+          3,
+          2
+        ],
+        "expected": [
+          2,
+          5,
+          7
+        ],
+        "actual": [
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          1,
+          4
+        ],
+        "expected": [
+          1,
+          2,
+          6
+        ],
+        "actual": [
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "input": [],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "input": [
+          0
+        ],
+        "expected": [
+          0
+        ],
+        "actual": [
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "expected": [
+          -1,
+          -2,
+          -2,
+          -1
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          10,
+          2,
+          10,
+          2
+        ],
+        "expected": [
+          10,
+          12,
+          22,
+          24
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      },
+      {
+        "input": [
+          1,
+          3,
+          2,
+          2,
+          5
+        ],
+        "expected": [
+          1,
+          4,
+          6,
+          8,
+          13
+        ],
+        "actual": [
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "pass": false
+      }
+    ]
+  }
+}
