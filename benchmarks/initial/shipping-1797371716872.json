@@ -1,0 +1,100 @@
+{
+  "name": "shipping",
+  "spec": "Return shipping cost in cents. Orders of 5000 cents or more ship free. Otherwise charge 599 cents.",
+  "draft": {
+    "expression": "(x<5000)?599:0",
+    "reason": "Conditional ternary operator to check if order is 5000 cents or more, returning 599 cents if not free",
+    "raw": "{\"expression\":\"(x<5000)?599:0\",\"reason\":\"Conditional ternary operator to check if order is 5000 cents or more, returning 599 cents if not free\"}",
+    "model": "llama3.2",
+    "ms": 5255,
+    "tokens": 167,
+    "examples": [
+      {
+        "x": 1200,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 7500,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 4999,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 5000,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 5001,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ]
+  },
+  "review": {
+    "expression": "(x<5000)?599:0",
+    "reason": "correct expression",
+    "raw": "{\"expression\":\"(x<5000)?599:0\",\"reason\":\"correct expression\"}",
+    "model": "llama3.2",
+    "ms": 1508,
+    "tokens": 210,
+    "examples": [
+      {
+        "x": 1200,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 7500,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 4999,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 5000,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 5001,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "overtime",
+  "spec": "Pay 20 dollars per hour for the first 40 hours and 30 dollars per hour for hours beyond 40. Return total dollars.",
+  "draft": {
+    "expression": "(x>40?30*x-40*30:40*20+x-40*20)",
+    "reason": "Calculates overtime hours and applies the correct pay rate",
+    "raw": "{\"expression\":\"(x>40?30*x-40*30:40*20+x-40*20)\",\"reason\":\"Calculates overtime hours and applies the correct pay rate\"}",
+    "model": "llama3.2",
+    "ms": 1766,
+    "tokens": 168,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "actual": 5,
+        "pass": false
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "actual": 150,
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "actual": 39,
+        "pass": false
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "actual": 40,
+        "pass": false
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "actual": 30,
+        "pass": false
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "actual": 600,
+        "pass": false
+      }
+    ]
+  },
+  "review": {
+    "expression": "20*min(40, max(0, x-40))+30*max(0, max(0, x-40))",
+    "reason": "piecewise formula with lower boundary at 0, upper boundary at 40, and a constant value of 0 for x <= 40, and 30 dollars per hour for x > 40",
+    "raw": "{\"expression\":\"20*min(40, max(0, x-40))+30*max(0, max(0, x-40))\",\"reason\":\"piecewise formula with lower boundary at 0, upper boundary at 40, and a constant value of 0 for x <= 40, and 30 dollars per hour for x > 40\"}",
+    "model": "llama3.2",
+    "ms": 3298,
+    "tokens": 248,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "error": "Unsupported expression",
+        "pass": false
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "error": "Unsupported expression",
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "error": "Unsupported expression",
+        "pass": false
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "error": "Unsupported expression",
+        "pass": false
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "error": "Unsupported expression",
+        "pass": false
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "error": "Unsupported expression",
+        "pass": false
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "error": "Unsupported expression",
+        "pass": false
+      }
+    ]
+  }
+}

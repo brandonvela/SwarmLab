@@ -1,0 +1,100 @@
+{
+  "name": "shipping",
+  "spec": "Return shipping cost in cents. Orders of 5000 cents or more ship free. Otherwise charge 599 cents.",
+  "draft": {
+    "expression": "x >= 5000 ? 0 : 599",
+    "reason": "Free shipping for orders 5000 cents or more, otherwise 599 cents",
+    "raw": "{\"expression\":\"x >= 5000 ? 0 : 599\",\"reason\":\"Free shipping for orders 5000 cents or more, otherwise 599 cents\"}",
+    "model": "qwen3:8b",
+    "ms": 5755,
+    "tokens": 161,
+    "examples": [
+      {
+        "x": 1200,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 7500,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 4999,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 5000,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 5001,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ]
+  },
+  "review": {
+    "expression": "x >= 5000 ? 0 : 599",
+    "reason": "Correctly handles the boundary case and examples provided.",
+    "raw": "{\"expression\":\"x >= 5000 ? 0 : 599\",\"reason\":\"Correctly handles the boundary case and examples provided.\"}",
+    "model": "qwen3:8b",
+    "ms": 6084,
+    "tokens": 231,
+    "examples": [
+      {
+        "x": 1200,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 7500,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 4999,
+        "expected": 599,
+        "actual": 599,
+        "pass": true
+      },
+      {
+        "x": 5000,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 5001,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      }
+    ]
+  }
+}

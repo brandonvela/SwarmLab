@@ -1,0 +1,112 @@
+{
+  "name": "overtime",
+  "spec": "Pay 20 dollars per hour for the first 40 hours and 30 dollars per hour for hours beyond 40. Return total dollars.",
+  "draft": {
+    "expression": "(x>40?30*x-40*30:40*20+x-40*20)",
+    "reason": "Calculates overtime hours and applies the correct pay rate",
+    "raw": "{\"expression\":\"(x>40?30*x-40*30:40*20+x-40*20)\",\"reason\":\"Calculates overtime hours and applies the correct pay rate\"}",
+    "model": "llama3.2",
+    "ms": 1539,
+    "tokens": 168,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "actual": 5,
+        "pass": false
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "actual": 150,
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "actual": 39,
+        "pass": false
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "actual": 40,
+        "pass": false
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "actual": 30,
+        "pass": false
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "actual": 600,
+        "pass": false
+      }
+    ]
+  },
+  "review": {
+    "expression": "(x>40?30*x-40*30:40*20+x-40*20)",
+    "reason": "Corrected expression to calculate total dollars based on hours worked beyond 40 hours.",
+    "raw": "{\"expression\":\"(x>40?30*x-40*30:40*20+x-40*20)\",\"reason\":\"Corrected expression to calculate total dollars based on hours worked beyond 40 hours.\"}",
+    "model": "llama3.2",
+    "ms": 2417,
+    "tokens": 247,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "actual": 5,
+        "pass": false
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "actual": 150,
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "actual": 39,
+        "pass": false
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "actual": 40,
+        "pass": false
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "actual": 30,
+        "pass": false
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "actual": 600,
+        "pass": false
+      }
+    ]
+  }
+}

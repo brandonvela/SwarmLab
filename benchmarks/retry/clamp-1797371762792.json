@@ -1,0 +1,112 @@
+{
+  "name": "clamp",
+  "spec": "Clamp a percentage to the inclusive range 0 to 100. Preserve fractional values within the range.",
+  "draft": {
+    "expression": "(x+100)*0.01",
+    "reason": "Scale x to 0-100 range, then multiply by 0.01 to preserve fractional values",
+    "raw": "{\"expression\":\"(x+100)*0.01\",\"reason\":\"Scale x to 0-100 range, then multiply by 0.01 to preserve fractional values\"}",
+    "model": "llama3.2",
+    "ms": 1535,
+    "tokens": 159,
+    "examples": [
+      {
+        "x": -4,
+        "expected": 0,
+        "actual": 0.96,
+        "pass": false
+      },
+      {
+        "x": 150,
+        "expected": 100,
+        "actual": 2.5,
+        "pass": false
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 1,
+        "pass": false
+      },
+      {
+        "x": 0.5,
+        "expected": 0.5,
+        "actual": 1.0050000000000001,
+        "pass": false
+      },
+      {
+        "x": 75,
+        "expected": 75,
+        "actual": 1.75,
+        "pass": false
+      },
+      {
+        "x": 100,
+        "expected": 100,
+        "actual": 2,
+        "pass": false
+      },
+      {
+        "x": 101,
+        "expected": 100,
+        "actual": 2.0100000000000002,
+        "pass": false
+      }
+    ]
+  },
+  "review": {
+    "expression": "(x < 0 ? 0 : x > 100 ? 100 : x * 0.01)",
+    "reason": "Clamping x to the range 0 to 100 while preserving fractional values",
+    "raw": "{\"expression\":\"(x < 0 ? 0 : x > 100 ? 100 : x * 0.01)\", \"reason\":\"Clamping x to the range 0 to 100 while preserving fractional values\"}",
+    "model": "llama3.2",
+    "ms": 1704,
+    "tokens": 212,
+    "examples": [
+      {
+        "x": -4,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 150,
+        "expected": 100,
+        "actual": 100,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 0.5,
+        "expected": 0.5,
+        "actual": 0.005,
+        "pass": false
+      },
+      {
+        "x": 75,
+        "expected": 75,
+        "actual": 0.75,
+        "pass": false
+      },
+      {
+        "x": 100,
+        "expected": 100,
+        "actual": 1,
+        "pass": false
+      },
+      {
+        "x": 101,
+        "expected": 100,
+        "actual": 100,
+        "pass": true
+      }
+    ]
+  }
+}

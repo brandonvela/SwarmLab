@@ -1,0 +1,112 @@
+{
+  "name": "overtime",
+  "spec": "Pay 20 dollars per hour for the first 40 hours and 30 dollars per hour for hours beyond 40. Return total dollars.",
+  "draft": {
+    "expression": "x < 40 ? x * 20 : 40 * 20 + (x - 40) * 30",
+    "reason": "Calculate based on hourly rate for hours under and over 40",
+    "raw": "{\"expression\":\"x < 40 ? x * 20 : 40 * 20 + (x - 40) * 30\",\"reason\":\"Calculate based on hourly rate for hours under and over 40\"}",
+    "model": "qwen3:8b",
+    "ms": 4620,
+    "tokens": 173,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "actual": 100,
+        "pass": true
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "actual": 950,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "actual": 780,
+        "pass": true
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "actual": 800,
+        "pass": true
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "actual": 830,
+        "pass": true
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "actual": 1400,
+        "pass": true
+      }
+    ]
+  },
+  "review": {
+    "expression": "x < 40 ? x * 20 : 40 * 20 + (x - 40) * 30",
+    "reason": "correct",
+    "raw": "{\"expression\":\"x < 40 ? x * 20 : 40 * 20 + (x - 40) * 30\",\"reason\":\"correct\"}",
+    "model": "qwen3:8b",
+    "ms": 8208,
+    "tokens": 255,
+    "examples": [
+      {
+        "x": 5,
+        "expected": 100,
+        "actual": 100,
+        "pass": true
+      },
+      {
+        "x": 45,
+        "expected": 950,
+        "actual": 950,
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "x": 0,
+        "expected": 0,
+        "actual": 0,
+        "pass": true
+      },
+      {
+        "x": 39,
+        "expected": 780,
+        "actual": 780,
+        "pass": true
+      },
+      {
+        "x": 40,
+        "expected": 800,
+        "actual": 800,
+        "pass": true
+      },
+      {
+        "x": 41,
+        "expected": 830,
+        "actual": 830,
+        "pass": true
+      },
+      {
+        "x": 60,
+        "expected": 1400,
+        "actual": 1400,
+        "pass": true
+      }
+    ]
+  }
+}
