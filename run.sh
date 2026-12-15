@@ -18,6 +18,7 @@ for i in {1..90}; do
   kill -0 "$pid" || { tail runs/server.log; exit 2; }
   if curl -fs http://127.0.0.1:18472/health >/dev/null; then
     export CPU=1
+    if [ "${1:-}" = suite ]; then node suite.mjs; exit; fi
     if [ "$#" = 0 ]; then set -- shipping overtime clamp; fi
     status=0
     for t in "$@"; do node lab.mjs "$t" || status=1; done
