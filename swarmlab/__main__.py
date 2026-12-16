@@ -34,6 +34,15 @@ def batch(mode):
 
 
 def main(args):
+    if not args or args[0] == "python":
+        from .python_track import main as python_track
+        return python_track(args[1:])
+    if args[0] in ("-h", "--help"):
+        print("python -m swarmlab [python | trial | cascade | route | agents | functions | project | expressions]")
+        print("Default: replay Python results offline. Use python -m swarmlab python --help for options.")
+        return 0
+    if args[0] == "expressions":
+        args = args[1:]
     Path("runs").mkdir(exist_ok=True)
     mode = args[0] if args else ""
     if mode == "cascade":
