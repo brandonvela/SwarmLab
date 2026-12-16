@@ -134,7 +134,7 @@ SwarmLab asks a model to write a complete JavaScript function, runs two examples
 | Total request time | 67.5 s | 82.8 s |
 | Total tokens, including prompts | 2,718 | 942 |
 
-**A perfect score missed a bug.** Qwen used `start <= end + 1`, merging [1,2] and [3,4] even though they do not touch. Llama kept these separate but missed other merges. The [report](../docs/functions.html) shows this post-run check separately. Llama also misread the input shape on inventory, treating each individual event as iterable. Repeating the prompt with failing examples did not fix that mistake.
+**A perfect score missed a bug.** Qwen used `start <= end + 1`, merging [1,2] and [3,4] even though they do not touch. Llama kept these separate but missed other merges. The [report](https://github.com/brandonvela/SwarmLab/releases/download/v1.0.0/functions.html) shows this post-run check separately. Llama also misread the input shape on inventory, treating each individual event as iterable. Repeating the prompt with failing examples did not fix that mistake.
 
 One trial per model on four small functions. This measures outputs, not asymptotic complexity or repository-level engineering. One model needed twice as many calls, so total time measures the workflow. It excludes model startup. Tokenizers differ.
 

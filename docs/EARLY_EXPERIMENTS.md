@@ -1,7 +1,7 @@
 # SwarmLab
 Does giving a local coding model a second pass improve correctness? This small experiment compares a solo draft, review with the draft visible, and an independent retry when public examples fail.
 
-[Open the report](report.html) locally or inspect the recorded JSON in benchmarks/. No account, package install or cloud key required.
+[Open the report](https://github.com/brandonvela/SwarmLab/releases/download/v1.0.0/report.html) or inspect the recorded JSON in benchmarks/. No account, package install or cloud key required.
 
 ## Run on this Mac
 From this directory in Terminal:
@@ -25,7 +25,7 @@ Three tasks and one trial per strategy cannot establish a general advantage. The
 
 ## v0.2 • Local model comparison
 
-Open comparison.html in a browser. Run these commands from the project directory:
+Download the [comparison report](https://github.com/brandonvela/SwarmLab/releases/download/v1.0.0/comparison.html) or regenerate it locally. Run these commands from the project directory:
 
     MODEL=qwen3:8b ./scripts/run.sh
     ./scripts/benchmark.sh
