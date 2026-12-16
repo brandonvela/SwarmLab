@@ -1,0 +1,112 @@
+{
+  "totals": {
+    "Router": {
+      "solved": 3,
+      "hidden": 17,
+      "checks": 25,
+      "calls": 12,
+      "tokens": 2531,
+      "ms": 249350
+    },
+    "qwen3:8b": {
+      "solved": 2,
+      "hidden": 13,
+      "checks": 25,
+      "calls": 9,
+      "tokens": 2101,
+      "ms": 236867
+    }
+  },
+  "rows": [
+    {
+      "name": "dedupe",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 1,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 588,
+      "ms": 67238,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 418,
+        "ms": 59302
+      }
+    },
+    {
+      "name": "balances",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 1,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 706,
+      "ms": 82718,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 516,
+        "ms": 73726
+      }
+    },
+    {
+      "name": "duration",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 801,
+      "ms": 68501,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 596,
+        "ms": 58599
+      }
+    },
+    {
+      "name": "rotate",
+      "path": "Qwen \u2192 Llama",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 2,
+      "tokens": 336,
+      "ms": 24978,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 471,
+        "ms": 39325
+      }
+    },
+    {
+      "name": "slug",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 100,
+      "ms": 5915,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 100,
+        "ms": 5915
+      }
+    }
+  ]
+}

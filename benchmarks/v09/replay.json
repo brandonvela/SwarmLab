@@ -1,0 +1,382 @@
+{
+  "totals": {
+    "Router": {
+      "solved": 16,
+      "hidden": 92,
+      "checks": 100,
+      "calls": 26,
+      "tokens": 4947,
+      "ms": 184395
+    },
+    "qwen3:8b": {
+      "solved": 14,
+      "hidden": 84,
+      "checks": 100,
+      "calls": 24,
+      "tokens": 4804,
+      "ms": 184733
+    }
+  },
+  "rows": [
+    {
+      "name": "intervals",
+      "path": "Qwen",
+      "solved": 0,
+      "hidden": 4,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 236,
+      "ms": 15760,
+      "baseline": {
+        "solved": 0,
+        "hidden": 4,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 236,
+        "ms": 15760
+      }
+    },
+    {
+      "name": "inventory",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 231,
+      "ms": 10218,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 231,
+        "ms": 10218
+      }
+    },
+    {
+      "name": "versions",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 248,
+      "ms": 13101,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 248,
+        "ms": 13101
+      }
+    },
+    {
+      "name": "windows",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 227,
+      "ms": 10157,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 227,
+        "ms": 10157
+      }
+    },
+    {
+      "name": "dedupe",
+      "path": "Qwen \u2192 Llama",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 2,
+      "tokens": 301,
+      "ms": 9865,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 418,
+        "ms": 12636
+      }
+    },
+    {
+      "name": "median",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 171,
+      "ms": 6653,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 171,
+        "ms": 6653
+      }
+    },
+    {
+      "name": "runs",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 189,
+      "ms": 8398,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 189,
+        "ms": 8398
+      }
+    },
+    {
+      "name": "balances",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 1,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 706,
+      "ms": 22629,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 516,
+        "ms": 19065
+      }
+    },
+    {
+      "name": "singleton",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 145,
+      "ms": 5533,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 145,
+        "ms": 5533
+      }
+    },
+    {
+      "name": "slug",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 100,
+      "ms": 2501,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 100,
+        "ms": 2501
+      }
+    },
+    {
+      "name": "words",
+      "path": "Qwen",
+      "solved": 0,
+      "hidden": 3,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 124,
+      "ms": 4685,
+      "baseline": {
+        "solved": 0,
+        "hidden": 3,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 124,
+        "ms": 4685
+      }
+    },
+    {
+      "name": "initials",
+      "path": "Qwen",
+      "solved": 0,
+      "hidden": 4,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 99,
+      "ms": 2375,
+      "baseline": {
+        "solved": 0,
+        "hidden": 4,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 99,
+        "ms": 2375
+      }
+    },
+    {
+      "name": "path",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 186,
+      "ms": 8503,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 186,
+        "ms": 8503
+      }
+    },
+    {
+      "name": "duration",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 801,
+      "ms": 26455,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 596,
+        "ms": 22742
+      }
+    },
+    {
+      "name": "brackets",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 170,
+      "ms": 7147,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 170,
+        "ms": 7147
+      }
+    },
+    {
+      "name": "chunks",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 166,
+      "ms": 5123,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 166,
+        "ms": 5123
+      }
+    },
+    {
+      "name": "rotate",
+      "path": "Qwen \u2192 Llama",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 2,
+      "tokens": 336,
+      "ms": 7199,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 471,
+        "ms": 12043
+      }
+    },
+    {
+      "name": "intersection",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 178,
+      "ms": 6272,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 178,
+        "ms": 6272
+      }
+    },
+    {
+      "name": "pagination",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 116,
+      "ms": 3178,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 116,
+        "ms": 3178
+      }
+    },
+    {
+      "name": "ipv4",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 217,
+      "ms": 8643,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 217,
+        "ms": 8643
+      }
+    }
+  ]
+}

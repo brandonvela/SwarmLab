@@ -3,9 +3,9 @@ import replay from '../benchmarks/v08/replay.json'
 import live from '../benchmarks/v08/live/report.json'
 
 const labels = { 'llama3.2': 'Llama 3.2', 'qwen3:8b': 'Qwen3 8B' }
-const seconds = ms => (ms / 1000).toFixed(1) + 's'
+const seconds = ms => (Math.round(ms / 100) / 10).toFixed(1) + 's'
 
-export function Routing() {
+function PreviousRouting() {
   const [data, setData] = useState(replay)
   const [index, setIndex] = useState(0)
   const row = data.rows[index]
@@ -58,4 +58,59 @@ export function Routing() {
       <small>Reference tasks · {row.peers.join(', ')}</small>
     </section>
   )
+}
+
+import archived from '../benchmarks/v09/replay.json'
+import paired from '../benchmarks/v09/live/report.json'
+import extra from '../benchmarks/v09/extra-inputs.json'
+
+function Comparison({ data }) {
+  const [selected, select] = useState(data.rows.find(row => row.path !== 'Qwen') || data.rows[0])
+  const baseline = data.totals['qwen3:8b']
+  const router = data.totals.Router
+  const delta = router.hidden - baseline.hidden
+  return <>
+    <div className="grid">
+      {Object.entries(data.totals).map(([key, stats]) =>
+        <article key={key} style={{'--accent': key === 'Router' ? 'var(--mint)' : 'var(--violet)'}}>
+          <b>{labels[key] || 'Qwen with Llama fallback'}</b>
+          <h2>{stats.hidden}/{stats.checks} <span>hidden checks</span></h2>
+          <small>{stats.solved}/{data.rows.length} solved · {stats.calls} calls · {seconds(stats.ms)} inference</small>
+        </article>)}
+    </div>
+    <p><i>{delta > 0 ? '+' : ''}{delta} hidden checks</i> · {data === archived
+      ? 'Replay of archived answers. On 100 additional inputs, the router passed ' +
+        extra.totals.Router + ' and Qwen passed ' + extra.totals['qwen3:8b'] + '.'
+      : 'Fresh calls on four previous failures and one control. This is a targeted comparison.'}</p>
+    <nav>
+      <select value={selected.name} aria-label="Compare task" onChange={event =>
+        select(data.rows.find(item => item.name === event.target.value))}>
+        {data.rows.map(row => <option key={row.name} value={row.name}>{row.name}</option>)}
+      </select>
+      <strong>{selected.path}</strong>
+      <small>Router {selected.hidden}/5 · Qwen {selected.baseline.hidden}/5</small>
+    </nav>
+    <p>{selected.path === 'Qwen' ? 'Qwen passed both public examples on its first attempt.' :
+      selected.path.endsWith('Llama') ? 'Qwen failed a public example. Llama passed both, so the router skipped the Qwen repair.' :
+      'Both drafts failed a public example. Qwen retried with feedback on its own draft.'}</p>
+    <small>Request times exclude model loading and grading. Shared calls count once per policy.</small>
+  </>
+}
+
+export function Routing() {
+  const [view, setView] = useState(0)
+  return <>
+    <section style={{marginTop: 20}}>
+      <nav>
+        <strong>Model routing · v0.9</strong>
+        <div>{['20-task replay', '5-task Mac run'].map((text, i) =>
+          <button key={text} aria-pressed={view === i} onClick={() => setView(i)}>{text}</button>)}</div>
+      </nav>
+      <Comparison key={view} data={view === 0 ? archived : paired} />
+      <details style={{marginTop: 18}}>
+        <summary>Previous router · v0.8</summary>
+        <PreviousRouting />
+      </details>
+    </section>
+  </>
 }

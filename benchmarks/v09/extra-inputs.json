@@ -1,0 +1,149 @@
+{
+  "totals": {
+    "Router": 88,
+    "qwen3:8b": 78
+  },
+  "checks": 100,
+  "rows": [
+    {
+      "name": "intervals",
+      "scores": {
+        "Router": 3,
+        "qwen3:8b": 3
+      }
+    },
+    {
+      "name": "inventory",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "versions",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "windows",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "dedupe",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 0
+      }
+    },
+    {
+      "name": "median",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "runs",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "balances",
+      "scores": {
+        "Router": 0,
+        "qwen3:8b": 0
+      }
+    },
+    {
+      "name": "singleton",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "slug",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "words",
+      "scores": {
+        "Router": 3,
+        "qwen3:8b": 3
+      }
+    },
+    {
+      "name": "initials",
+      "scores": {
+        "Router": 2,
+        "qwen3:8b": 2
+      }
+    },
+    {
+      "name": "path",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "duration",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "brackets",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "chunks",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "rotate",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 0
+      }
+    },
+    {
+      "name": "intersection",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "pagination",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    },
+    {
+      "name": "ipv4",
+      "scores": {
+        "Router": 5,
+        "qwen3:8b": 5
+      }
+    }
+  ]
+}

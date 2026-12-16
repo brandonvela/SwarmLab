@@ -1,9 +1,10 @@
 {
   "name": "swarmlab",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "cascade": "bash scripts/run.sh cascade",
     "route": "bash scripts/run.sh route",
     "generate": "MODEL=qwen3:8b bash scripts/run.sh project",
     "tasks": "node project/server.mjs",

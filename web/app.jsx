@@ -119,7 +119,7 @@ function App() {
     <>
       <header>
         <strong>
-          <i>✳</i> SwarmLab <span>/ 0.8.1</span>
+          <i>✳</i> SwarmLab <span>/ 0.9</span>
         </strong>
         <small>
           {offline

@@ -1,0 +1,57 @@
+{
+  "name": "slug",
+  "model": "qwen3:8b",
+  "draft": {
+    "finish": "stop",
+    "tokens": 100,
+    "ms": 5915,
+    "code": "function solve(input) {\n    return input.trim().toLowerCase().replace(/\\s+/g, '-');\n}",
+    "examples": [
+      {
+        "input": "hello world",
+        "expected": "hello-world",
+        "actual": "hello-world",
+        "pass": true
+      },
+      {
+        "input": "a b a",
+        "expected": "a-b-a",
+        "actual": "a-b-a",
+        "pass": true
+      }
+    ],
+    "hidden": [
+      {
+        "input": "",
+        "expected": "",
+        "actual": "",
+        "pass": true
+      },
+      {
+        "input": "   ",
+        "expected": "",
+        "actual": "",
+        "pass": true
+      },
+      {
+        "input": "Hello HELLO",
+        "expected": "hello-hello",
+        "actual": "hello-hello",
+        "pass": true
+      },
+      {
+        "input": "foo\tbar  baz",
+        "expected": "foo-bar-baz",
+        "actual": "foo-bar-baz",
+        "pass": true
+      },
+      {
+        "input": "x x y x",
+        "expected": "x-x-y-x",
+        "actual": "x-x-y-x",
+        "pass": true
+      }
+    ]
+  },
+  "repair": null
+}

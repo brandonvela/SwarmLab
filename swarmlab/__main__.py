@@ -36,6 +36,9 @@ def batch(mode):
 def main(args):
     Path("runs").mkdir(exist_ok=True)
     mode = args[0] if args else ""
+    if mode == "cascade":
+        from .cascade import main as cascade
+        return cascade(args[1:])
     if mode == "route":
         from .router import main as route
         return route(args[1:])

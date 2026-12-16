@@ -29,29 +29,42 @@ def save(path, result):
     temp.replace(path)
 
 
-def evaluate(model, name, task, emit=print, *, allow_repair=True):
-    spec, examples, hidden = task
-    prompt = spec + " Examples [input, expected]: " + compact(examples)
+def attempt(model, message, examples):
+    result = chat(model, SYSTEM, message, 480)
+    raw = result.pop("output")
+    block = re.search(r"```(?:javascript|js)?\s*([\s\S]*?)```", raw, re.I)
+    code = block[1] if block else raw
+    return dict(result, code=code, examples=grade(code, examples))
 
-    def attempt(message):
-        result = chat(model, SYSTEM, message, 480)
-        raw = result.pop("output")
-        block = re.search(r"```(?:javascript|js)?\s*([\s\S]*?)```", raw, re.I)
-        code = block[1] if block else raw
-        return dict(result, code=code, examples=grade(code, examples))
 
-    emit("draft", model, name)
-    draft = attempt(prompt)
+def prompt_for(task):
+    spec, examples, _ = task
+    return spec + " Examples [input, expected]: " + compact(examples)
+
+
+def repair_draft(model, name, task, draft, emit=print):
+    """Resume a failed attempt without paying for a duplicate first draft."""
     failed = [row for row in draft["examples"] if not row["pass"]]
+    if not failed:
+        raise ValueError("Repair requires a failed public example")
+    emit("repair", model, name)
+    message = (prompt_for(task) + "\nFix this implementation:\n" + draft["code"]
+               + "\nPublic failures: " + compact(failed)[:500])
+    repair = attempt(model, message, task[1])
+    repair["hidden"] = grade(repair["code"], task[2])
+    return repair
+
+
+def evaluate(model, name, task, emit=print, *, allow_repair=True):
+    emit("draft", model, name)
+    draft = attempt(model, prompt_for(task), task[1])
     repair = None
-    if failed and allow_repair:
-        emit("repair", model, name)
-        repair = attempt(prompt + "\nFix this implementation:\n" + draft["code"]
-                         + "\nPublic failures: " + compact(failed)[:500])
+    if allow_repair and any(not row["pass"] for row in draft["examples"]):
+        repair = repair_draft(model, name, task, draft, emit)
+    draft["hidden"] = grade(draft["code"], task[2])
     scores = []
     for candidate in (draft, repair):
         if candidate:
-            candidate["hidden"] = grade(candidate["code"], hidden)
             scores.append(sum(row["pass"] for row in candidate["hidden"]))
         else:
             scores.append("-")
