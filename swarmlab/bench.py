@@ -29,7 +29,7 @@ def save(path, result):
     temp.replace(path)
 
 
-def evaluate(model, name, task, emit=print):
+def evaluate(model, name, task, emit=print, *, allow_repair=True):
     spec, examples, hidden = task
     prompt = spec + " Examples [input, expected]: " + compact(examples)
 
@@ -44,7 +44,7 @@ def evaluate(model, name, task, emit=print):
     draft = attempt(prompt)
     failed = [row for row in draft["examples"] if not row["pass"]]
     repair = None
-    if failed:
+    if failed and allow_repair:
         emit("repair", model, name)
         repair = attempt(prompt + "\nFix this implementation:\n" + draft["code"]
                          + "\nPublic failures: " + compact(failed)[:500])

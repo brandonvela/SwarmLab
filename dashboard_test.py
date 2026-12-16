@@ -6,6 +6,7 @@ from unittest.mock import patch
 import dashboard
 from project.test_generate import GenerationTests
 from swarmlab.test_backend import BackendTests
+from swarmlab.test_router import RouterTests
 
 
 class DashboardTest(unittest.TestCase):

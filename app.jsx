@@ -1,3 +1,4 @@
+import { Routing } from './routing.jsx'
 import { Generation } from './generation.jsx'
 import { Agents } from './agents.jsx'
 import React, { useState, useEffect } from 'react'
@@ -118,7 +119,7 @@ function App() {
     <>
       <header>
         <strong>
-          <i>✳</i> SwarmLab <span>/ 0.6</span>
+          <i>✳</i> SwarmLab <span>/ 0.8</span>
         </strong>
         <small>
           {offline
@@ -131,6 +132,7 @@ function App() {
           · {rows.length}/40
         </small>
       </header>
+      <Routing />
       <Generation />
       <Agents />
       <h1>Function benchmark</h1>

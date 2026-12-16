@@ -1,0 +1,50 @@
+{
+  "singleton": {
+    "first": "llama3.2",
+    "peers": [
+      "dedupe",
+      "pagination",
+      "runs",
+      "balances",
+      "median"
+    ],
+    "llama_hits": 2,
+    "qwen_hits": 3,
+    "direct_ms": 9986,
+    "cascade_ms": 9598,
+    "input_shape": "array",
+    "spec_chars": 51
+  },
+  "median": {
+    "first": "llama3.2",
+    "peers": [
+      "balances",
+      "runs",
+      "pagination",
+      "dedupe",
+      "singleton"
+    ],
+    "llama_hits": 3,
+    "qwen_hits": 3,
+    "direct_ms": 9762,
+    "cascade_ms": 7342,
+    "input_shape": "array",
+    "spec_chars": 86
+  },
+  "slug": {
+    "first": "qwen3:8b",
+    "peers": [
+      "words",
+      "brackets",
+      "initials",
+      "ipv4",
+      "path"
+    ],
+    "llama_hits": 2,
+    "qwen_hits": 5,
+    "direct_ms": 6271,
+    "cascade_ms": 6532,
+    "input_shape": "str",
+    "spec_chars": 65
+  }
+}

@@ -24,7 +24,7 @@ const scripts =
   bundle.outputFiles[0].text +
   '</script>'
 writeFileSync(
-  '../SwarmLab-v0.5.html',
+  '../SwarmLab-v0.8.html',
   readFileSync('index.html', 'utf8').replace(
     /<script src="\/app.js"><\/script>/,
     () => scripts,

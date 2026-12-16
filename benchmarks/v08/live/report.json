@@ -1,0 +1,88 @@
+{
+  "mode": "live",
+  "totals": {
+    "Router": {
+      "solved": 3,
+      "hidden": 15,
+      "checks": 15,
+      "calls": 4,
+      "tokens": 652,
+      "ms": 56880
+    }
+  },
+  "rows": [
+    {
+      "name": "singleton",
+      "first": "llama3.2",
+      "peers": [
+        "dedupe",
+        "pagination",
+        "runs",
+        "balances",
+        "median"
+      ],
+      "llama_hits": 2,
+      "qwen_hits": 3,
+      "direct_ms": 9986,
+      "cascade_ms": 9598,
+      "input_shape": "array",
+      "spec_chars": 51,
+      "escalated": false,
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 177,
+      "ms": 11471
+    },
+    {
+      "name": "median",
+      "first": "llama3.2",
+      "peers": [
+        "balances",
+        "runs",
+        "pagination",
+        "dedupe",
+        "singleton"
+      ],
+      "llama_hits": 3,
+      "qwen_hits": 3,
+      "direct_ms": 9762,
+      "cascade_ms": 7342,
+      "input_shape": "array",
+      "spec_chars": 86,
+      "escalated": true,
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 2,
+      "tokens": 375,
+      "ms": 35499
+    },
+    {
+      "name": "slug",
+      "first": "qwen3:8b",
+      "peers": [
+        "words",
+        "brackets",
+        "initials",
+        "ipv4",
+        "path"
+      ],
+      "llama_hits": 2,
+      "qwen_hits": 5,
+      "direct_ms": 6271,
+      "cascade_ms": 6532,
+      "input_shape": "str",
+      "spec_chars": 65,
+      "escalated": false,
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 100,
+      "ms": 9910
+    }
+  ],
+  "wall_ms": 98300
+}

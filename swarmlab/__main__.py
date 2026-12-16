@@ -36,6 +36,9 @@ def batch(mode):
 def main(args):
     Path("runs").mkdir(exist_ok=True)
     mode = args[0] if args else ""
+    if mode == "route":
+        from .router import main as route
+        return route(args[1:])
     if mode in ("trial", "functions", "agents"):
         batch(mode)
         return 0
