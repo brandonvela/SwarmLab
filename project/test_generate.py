@@ -31,3 +31,10 @@ class GenerationTests(unittest.TestCase):
             report = json.loads((Path(folder) / "trace.json").read_text())
             self.assertEqual(report["stage"], "failed")
             self.assertFalse((Path(folder) / "package.json").exists())
+
+    def test_delete_repair_is_idempotent(self):
+        from project.recover import repair_delete
+        source = "tasks = tasks.filter(t => t.id !== id);"
+        fixed = repair_delete(source)
+        self.assertEqual(fixed, "return tasks.filter(t => t.id !== id);")
+        self.assertEqual(repair_delete(fixed), fixed)

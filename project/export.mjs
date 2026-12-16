@@ -44,7 +44,7 @@ export function packageProject(dir) {
     join(dir, 'smoke.test.mjs'),
     `import test from 'node:test'
 import {createApp} from './server.mjs'
-test('generated project passes contract checks',()=>createApp('.',':memory:').close())
+test('generated project passes contract checks',()=>createApp(import.meta.dirname,':memory:').close())
 `,
   )
   writeFileSync(

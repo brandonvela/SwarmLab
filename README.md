@@ -2,6 +2,28 @@
 
 [![Benchmark tests](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml/badge.svg)](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml)
 
+## v0.6 · Can a local model build two cooperating modules?
+
+[Python orchestration](project/generate.py) runs planning, coding, test generation and review through local Ollama. Qwen3 8B writes title validation and task operations in JavaScript. SwarmLab supplies the REST API, SQLite storage, UI and independent checks. The brief is scoped to this task manager template.
+
+Try the archived app with Node 24, without downloading a model.
+
+```sh
+npm ci --ignore-scripts
+npm run tasks
+```
+
+Open http://127.0.0.1:8060. To replay the checks with Python 3.11+ or generate a new candidate on macOS with Ollama and qwen3:8b installed, run the following from the repository root.
+
+```sh
+python3 -m project.audit
+npm run generate -- "Build a task tracker with title validation, completion and deletion"
+```
+
+Run `npm run tasks -- runs/project.NAME` with the verified output directory after stopping the original server. Generated code runs inside QuickJS with resource limits. Only passing candidates get packaged.
+
+An [early draft](benchmarks/v06/initial) passed the original tests but reused IDs after deletion. The expanded suite rejects it. A [fresh run](benchmarks/v06/trace.json) passed 17/17 checks in 214 seconds of model calls without repair. This is one run on one template. The [offline audit](project/audit.py) rechecks saved code against the current suite.
+
 ## v0.5 · Can generated tests catch a bad draft?
 
 Run `npm run agents` after installing the dependencies and local models described below. Start `npm run dashboard` separately to watch the pilot. The original 20-task trial is still available with `npm run bench`. The pilot runs three selected tasks and writes JSON traces and candidate source as .js.txt under runs/. The dashboard shows the latest run, while `npm run snapshot` exports the archived trials.

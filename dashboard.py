@@ -45,3 +45,23 @@ def agents():
     folders = [p for p in (root / "runs").glob("agents.*") if p.is_dir()]
     path = max(folders, key=lambda p: p.stat().st_mtime) if folders else root / "benchmarks/v05"
     return [json.loads(file.read_text()) for file in sorted(path.glob("*.json"))]
+
+
+@app.get("/api/project")
+def project_status():
+    """Show generation progress without returning private briefs or source."""
+    folders = [p for p in (root / "runs").glob("project.*") if (p / "trace.json").is_file()]
+    folder = max(folders, key=lambda p: p.stat().st_mtime) if folders else root / "benchmarks/v06"
+    trace_path = folder / "trace.json"
+    if not trace_path.exists():
+        return None
+    trace = json.loads(trace_path.read_text())
+    return {
+        "model": trace["model"],
+        "stage": trace["stage"],
+        "steps": [
+            {field: step[field] for field in ("role", "tokens", "ms")}
+            for step in trace["steps"]
+        ],
+        "checks": trace.get("final"),
+    }

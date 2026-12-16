@@ -1,3 +1,4 @@
+import { Generation } from './generation.jsx'
 import { Agents } from './agents.jsx'
 import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -117,7 +118,7 @@ function App() {
     <>
       <header>
         <strong>
-          <i>✳</i> SwarmLab <span>/ 0.5</span>
+          <i>✳</i> SwarmLab <span>/ 0.6</span>
         </strong>
         <small>
           {offline
@@ -130,6 +131,7 @@ function App() {
           · {rows.length}/40
         </small>
       </header>
+      <Generation />
       <Agents />
       <h1>Function benchmark</h1>
       <p>
