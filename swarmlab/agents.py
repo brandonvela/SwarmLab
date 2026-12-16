@@ -2,8 +2,9 @@
 import json
 import re
 
-from .bench import bridge, compact, grade, save
+from .bench import compact, grade, save
 from .models import chat
+from .tasks import REFERENCES, load_tasks
 
 TASKS = ("dedupe", "words", "median")
 
@@ -33,11 +34,11 @@ def labels(name, raw, examples):
         if valid and compact(x) not in seen:
             accepted.append(x)
             seen.add(compact(x))
-    return bridge("labels", name=name, inputs=accepted)
+    return [[x, REFERENCES[name](x)] for x in accepted]
 
 
 def run(model, folder):
-    tasks = bridge("extended")
+    tasks = load_tasks()
     for name in TASKS:
         execute(model, folder, name, tasks[name])
 

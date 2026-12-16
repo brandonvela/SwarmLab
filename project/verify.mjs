@@ -1,4 +1,4 @@
-import { grade } from '../grade.mjs'
+import { grade } from '../sandbox/grade.mjs'
 export function verify({ validation, tasks }, extra = []) {
   const names = [],
     failed = []

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import replay from './benchmarks/v08/replay.json'
-import live from './benchmarks/v08/live/report.json'
+import replay from '../benchmarks/v08/replay.json'
+import live from '../benchmarks/v08/live/report.json'
 
 const labels = { 'llama3.2': 'Llama 3.2', 'qwen3:8b': 'Qwen3 8B' }
 const seconds = ms => (ms / 1000).toFixed(1) + 's'

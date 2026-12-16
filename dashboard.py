@@ -13,7 +13,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost
 
 @app.get("/")
 def index():
-    return FileResponse(root / "index.html")
+    return FileResponse(root / "web/index.html")
 
 
 @app.get("/app.js")

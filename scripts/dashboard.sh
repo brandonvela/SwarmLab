@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 command -v node >/dev/null || export PATH="/Applications/ChatGPT.app/Contents/Resources:$PATH"
 mkdir -p runs
 node_modules/.bin/esbuild app.jsx --bundle --minify --outfile=runs/app.js

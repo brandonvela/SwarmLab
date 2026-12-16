@@ -1,0 +1,5 @@
+{
+  "shipping": ["Return shipping cost in cents. Orders of 5000 cents or more ship free. Otherwise charge 599 cents.",[[1200,599],[7500,0]],[[0,599],[4999,599],[5000,0],[5001,0]]],
+  "overtime": ["Pay 20 dollars per hour for the first 40 hours and 30 dollars per hour for hours beyond 40. Return total dollars.",[[5,100],[45,950]],[[0,0],[39,780],[40,800],[41,830],[60,1400]]],
+  "clamp": ["Clamp a percentage to the inclusive range 0 to 100. Preserve fractional values within the range.",[[-4,0],[150,100]],[[0,0],[0.5,0.5],[75,75],[100,100],[101,100]]]
+}

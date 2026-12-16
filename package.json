@@ -1,18 +1,18 @@
 {
   "name": "swarmlab",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "route": "bash run.sh route",
-    "generate": "MODEL=qwen3:8b bash run.sh project",
+    "route": "bash scripts/run.sh route",
+    "generate": "MODEL=qwen3:8b bash scripts/run.sh project",
     "tasks": "node project/server.mjs",
-    "agents": "bash agents.sh",
+    "agents": "bash scripts/run.sh agents",
     "test": "node --test",
-    "bench": "bash trial.sh",
-    "bench:v03": "bash suite.sh",
-    "dashboard": "bash dashboard.sh",
-    "snapshot": "node snapshot.mjs",
+    "bench": "bash scripts/run.sh trial",
+    "bench:v03": "bash scripts/run.sh functions",
+    "dashboard": "bash scripts/dashboard.sh",
+    "snapshot": "node web/snapshot.mjs",
     "replay": "node replay.mjs"
   },
   "dependencies": {

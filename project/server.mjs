@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { readFileSync, mkdirSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { pathToFileURL } from 'node:url'
-import { grade } from '../grade.mjs'
+import { grade } from '../sandbox/grade.mjs'
 import { verify } from './verify.mjs'
 
 export function createApp(dir, dbPath) {

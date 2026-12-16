@@ -4,6 +4,7 @@ import re
 import subprocess
 
 from .models import chat
+from .tasks import load_tasks
 
 SYSTEM = ("Output raw JavaScript only. Write one self-contained function solve(input) "
           "returning the requested value. No imports, no markdown, no examples.")
@@ -13,14 +14,13 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def bridge(op, **payload):
-    result = subprocess.run(["node", "swarmlab/bridge.mjs"], check=True, timeout=30,
-                            input=json.dumps(dict(op=op, **payload)), text=True, capture_output=True)
-    return json.loads(result.stdout)
-
-
 def grade(code, tests):
-    return bridge("grade", code=code, tests=tests)
+    """Send untrusted JavaScript to the resource-limited QuickJS runner."""
+    result = subprocess.run(
+        ["node", "sandbox/bridge.mjs"], input=json.dumps(dict(code=code, tests=tests)),
+        text=True, capture_output=True, check=True, timeout=30,
+    )
+    return json.loads(result.stdout)
 
 
 def save(path, result):
@@ -60,6 +60,6 @@ def evaluate(model, name, task, emit=print, *, allow_repair=True):
 
 
 def suite(model, folder, extended, emit=print):
-    for name, task in bridge("extended" if extended else "cases").items():
+    for name, task in load_tasks(extended).items():
         result = evaluate(model, name, task, emit)
         save(folder / f"{model.replace(':', '-')}-{name}.json", result)

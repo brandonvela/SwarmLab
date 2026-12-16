@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cases } from './cases.mjs'
+import cases from '../benchmarks/original.json' with { type: 'json' }
 import { grade } from './grade.mjs'
 const refs = {
   intervals:

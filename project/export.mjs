@@ -17,11 +17,11 @@ export function packageProject(dir) {
     writeFileSync(
       join(dir, f),
       source
-        .replace('../grade.mjs', './grade.mjs')
+        .replace('../sandbox/grade.mjs', './grade.mjs')
         .replace('benchmarks/v06', '.'),
     )
   }
-  copyFileSync(new URL('../grade.mjs', import.meta.url), join(dir, 'grade.mjs'))
+  copyFileSync(new URL('../sandbox/grade.mjs', import.meta.url), join(dir, 'grade.mjs'))
   copyFileSync(
     new URL('./tasks.html', import.meta.url),
     join(dir, 'tasks.html'),

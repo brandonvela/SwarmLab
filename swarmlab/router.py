@@ -121,7 +121,7 @@ def main(args):
     parser.add_argument("--live", action="store_true", help="Run models instead of replaying recorded answers")
     parser.add_argument("names", nargs="*", help="Optional live task names")
     options = parser.parse_args(args)
-    tasks = bench.bridge("extended")
+    tasks = bench.load_tasks()
     if options.names and (not options.live or set(options.names) - tasks.keys()):
         parser.error("Use --live with known tasks: " + ", ".join(tasks))
     history = load(tasks)

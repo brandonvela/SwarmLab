@@ -30,7 +30,7 @@ def batch(mode):
             else:
                 bench.suite(model, folder, mode == "trial", emit)
     if mode == "functions":
-        subprocess.run(["node", "results.mjs", str(folder)], check=True)
+        subprocess.run([sys.executable, "-m", "swarmlab.reports", "results", str(folder)], check=True)
 
 
 def main(args):
@@ -52,11 +52,8 @@ def main(args):
         if mode == "suite":
             bench.suite(model, Path(os.environ["BATCH"]), bool(os.getenv("EXTENDED")))
             return 0
-        status = 0
-        for task in args or ["shipping", "overtime", "clamp"]:
-            result = subprocess.run(["node", "lab.mjs", task], env=dict(os.environ, CPU="1", MODEL=model))
-            status |= int(bool(result.returncode))
-        return status
+        from .expressions import trial
+        return trial(model, args)
 
 
 if __name__ == "__main__":

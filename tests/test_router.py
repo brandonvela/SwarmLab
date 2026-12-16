@@ -7,13 +7,13 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from . import router as r
+from swarmlab import router as r
 
 
 class RouterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tasks = r.bench.bridge("extended")
+        cls.tasks = r.bench.load_tasks()
         cls.history = r.load(cls.tasks)
         cls.plans = {n: r.decide(n, cls.tasks, cls.history) for n in cls.tasks}
 

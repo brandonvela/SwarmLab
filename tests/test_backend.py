@@ -7,12 +7,12 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from . import agents, bench, models
+from swarmlab import agents, bench, models
 
 
 class BackendTests(unittest.TestCase):
     def test_recorded_trials(self):
-        tasks = bench.bridge("extended")
+        tasks = bench.load_tasks()
         self.assertEqual(len(tasks), 20)
         for model in models.MODELS:
             for name, task in tasks.items():
@@ -27,7 +27,7 @@ class BackendTests(unittest.TestCase):
 
     def test_recorded_agents(self):
         with TemporaryDirectory() as directory, redirect_stdout(StringIO()):
-            tasks = bench.bridge("extended")
+            tasks = bench.load_tasks()
             for name in agents.TASKS:
                 archived = json.loads(Path(f"benchmarks/v05/{name}.json").read_text())
                 with patch.object(agents, "chat", side_effect=archived["steps"]):
