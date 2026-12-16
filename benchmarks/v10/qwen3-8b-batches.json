@@ -1,0 +1,6 @@
+{
+  "output": "(x + 11) // 12 if x >= 0 else 0",
+  "finish": "stop",
+  "tokens": 149,
+  "ms": 6258
+}

@@ -1,0 +1,6 @@
+{
+  "output": "`max(3 * (2 ** x), 90) if x >= 0 else 90`",
+  "finish": "stop",
+  "tokens": 165,
+  "ms": 3166
+}

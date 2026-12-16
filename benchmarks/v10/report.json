@@ -1,0 +1,1290 @@
+{
+  "totals": {
+    "Router": {
+      "solved": 2,
+      "hidden": 20,
+      "checks": 40,
+      "calls": 18,
+      "tokens": 3555,
+      "ms": 221746
+    },
+    "qwen3:8b": {
+      "solved": 2,
+      "hidden": 20,
+      "checks": 40,
+      "calls": 13,
+      "tokens": 2640,
+      "ms": 198484
+    },
+    "Llama draft": {
+      "solved": 0,
+      "hidden": 6,
+      "checks": 40,
+      "calls": 8,
+      "tokens": 1405,
+      "ms": 31610
+    }
+  },
+  "rows": [
+    {
+      "name": "parking",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 3,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 619,
+      "ms": 40034,
+      "baseline": {
+        "solved": 0,
+        "hidden": 3,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 437,
+        "ms": 32793
+      },
+      "instruction": "Parking minutes x >= 0. The first 15 minutes are free. Charge 250 cents per started hour after that, capped at 1200 cents. Return cents.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "max(0, min(250 * ((x + 59) // 60 - 1), 1200)) if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 10,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 76,
+              "expected": 500,
+              "pass": false,
+              "actual": 250
+            }
+          ],
+          "hidden": [
+            {
+              "input": 15,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 16,
+              "expected": 250,
+              "pass": false,
+              "actual": 0
+            },
+            {
+              "input": 75,
+              "expected": 250,
+              "pass": true,
+              "actual": 250
+            },
+            {
+              "input": 255,
+              "expected": 1000,
+              "pass": true,
+              "actual": 1000
+            },
+            {
+              "input": 256,
+              "expected": 1200,
+              "pass": false,
+              "actual": 1000
+            }
+          ],
+          "ms": 17000,
+          "tokens": 184
+        },
+        {
+          "model": "qwen3:8b",
+          "code": "max(0, min(250 * ((x + 59) // 60 - 1), 1200)) if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 10,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 76,
+              "expected": 500,
+              "pass": false,
+              "actual": 250
+            }
+          ],
+          "hidden": [
+            {
+              "input": 15,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 16,
+              "expected": 250,
+              "pass": false,
+              "actual": 0
+            },
+            {
+              "input": 75,
+              "expected": 250,
+              "pass": true,
+              "actual": 250
+            },
+            {
+              "input": 255,
+              "expected": 1000,
+              "pass": true,
+              "actual": 1000
+            },
+            {
+              "input": 256,
+              "expected": 1200,
+              "pass": false,
+              "actual": 1000
+            }
+          ],
+          "ms": 15793,
+          "tokens": 253
+        },
+        {
+          "model": "llama3.2",
+          "code": "`min(1200, 250 * (max(0, (x - 15) // 60) + 1))`",
+          "examples": [
+            {
+              "input": 10,
+              "expected": 0,
+              "pass": false,
+              "actual": 250
+            },
+            {
+              "input": 76,
+              "expected": 500,
+              "pass": true,
+              "actual": 500
+            }
+          ],
+          "hidden": [
+            {
+              "input": 15,
+              "expected": 0,
+              "pass": false,
+              "actual": 250
+            },
+            {
+              "input": 16,
+              "expected": 250,
+              "pass": true,
+              "actual": 250
+            },
+            {
+              "input": 75,
+              "expected": 250,
+              "pass": false,
+              "actual": 500
+            },
+            {
+              "input": 255,
+              "expected": 1000,
+              "pass": false,
+              "actual": 1200
+            },
+            {
+              "input": 256,
+              "expected": 1200,
+              "pass": true,
+              "actual": 1200
+            }
+          ],
+          "ms": 7241,
+          "tokens": 182
+        }
+      ]
+    },
+    {
+      "name": "backoff",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 152,
+      "ms": 7126,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 152,
+        "ms": 7126
+      },
+      "instruction": "For retry index x >= 0 return 3 seconds times 2 to the power x, capped at 90 seconds.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "3 * (2 ** x) if 3 * (2 ** x) <= 90 else 90",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 3,
+              "pass": true,
+              "actual": 3
+            },
+            {
+              "input": 3,
+              "expected": 24,
+              "pass": true,
+              "actual": 24
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1,
+              "expected": 6,
+              "pass": true,
+              "actual": 6
+            },
+            {
+              "input": 4,
+              "expected": 48,
+              "pass": true,
+              "actual": 48
+            },
+            {
+              "input": 5,
+              "expected": 90,
+              "pass": true,
+              "actual": 90
+            },
+            {
+              "input": 6,
+              "expected": 90,
+              "pass": true,
+              "actual": 90
+            },
+            {
+              "input": 12,
+              "expected": 90,
+              "pass": true,
+              "actual": 90
+            }
+          ],
+          "ms": 7126,
+          "tokens": 152
+        },
+        {
+          "model": "llama3.2",
+          "code": "`max(3 * (2 ** x), 90) if x >= 0 else 90`",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 3,
+              "pass": false,
+              "actual": 90
+            },
+            {
+              "input": 3,
+              "expected": 24,
+              "pass": false,
+              "actual": 90
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1,
+              "expected": 6,
+              "pass": false,
+              "actual": 90
+            },
+            {
+              "input": 4,
+              "expected": 48,
+              "pass": false,
+              "actual": 90
+            },
+            {
+              "input": 5,
+              "expected": 90,
+              "pass": false,
+              "actual": 96
+            },
+            {
+              "input": 6,
+              "expected": 90,
+              "pass": false,
+              "actual": 192
+            },
+            {
+              "input": 12,
+              "expected": 90,
+              "pass": false,
+              "actual": 12288
+            }
+          ],
+          "ms": 3166,
+          "tokens": 165
+        }
+      ]
+    },
+    {
+      "name": "commission",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 1,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 718,
+      "ms": 59647,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 536,
+        "ms": 55750
+      },
+      "instruction": "Sales x in whole dollars, nonnegative. Earn 4 percent on the first 800 dollars and 7 percent on the rest. Return total commission in cents.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "( (x < 800) * (x * 4) + (x >= 800) * (800 * 4 + (x - 800) * 7) ) * 100 if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 100,
+              "expected": 400,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            },
+            {
+              "input": 900,
+              "expected": 3900,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            },
+            {
+              "input": 799,
+              "expected": 3196,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            },
+            {
+              "input": 800,
+              "expected": 3200,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            },
+            {
+              "input": 801,
+              "expected": 3207,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            },
+            {
+              "input": 1500,
+              "expected": 8100,
+              "pass": false,
+              "error": "Expected an integer of at most 128 bits"
+            }
+          ],
+          "ms": 32833,
+          "tokens": 205
+        },
+        {
+          "model": "qwen3:8b",
+          "code": "(x * 4 * 100 if x < 800 else 800 * 4 * 100 + (x - 800) * 7 * 100) if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 100,
+              "expected": 400,
+              "pass": false,
+              "actual": 40000
+            },
+            {
+              "input": 900,
+              "expected": 3900,
+              "pass": false,
+              "actual": 390000
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 799,
+              "expected": 3196,
+              "pass": false,
+              "actual": 319600
+            },
+            {
+              "input": 800,
+              "expected": 3200,
+              "pass": false,
+              "actual": 320000
+            },
+            {
+              "input": 801,
+              "expected": 3207,
+              "pass": false,
+              "actual": 320700
+            },
+            {
+              "input": 1500,
+              "expected": 8100,
+              "pass": false,
+              "actual": 810000
+            }
+          ],
+          "ms": 22917,
+          "tokens": 331
+        },
+        {
+          "model": "llama3.2",
+          "code": "`min(800 * 40 + (x - 800) * 70 * 100 // 100, 100 * 100)`",
+          "examples": [
+            {
+              "input": 100,
+              "expected": 400,
+              "pass": false,
+              "actual": -17000
+            },
+            {
+              "input": 900,
+              "expected": 3900,
+              "pass": false,
+              "actual": 10000
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": false,
+              "actual": -24000
+            },
+            {
+              "input": 799,
+              "expected": 3196,
+              "pass": false,
+              "actual": 10000
+            },
+            {
+              "input": 800,
+              "expected": 3200,
+              "pass": false,
+              "actual": 10000
+            },
+            {
+              "input": 801,
+              "expected": 3207,
+              "pass": false,
+              "actual": 10000
+            },
+            {
+              "input": 1500,
+              "expected": 8100,
+              "pass": false,
+              "actual": 10000
+            }
+          ],
+          "ms": 3897,
+          "tokens": 182
+        }
+      ]
+    },
+    {
+      "name": "batches",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 0,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 504,
+      "ms": 18353,
+      "baseline": {
+        "solved": 0,
+        "hidden": 0,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 343,
+        "ms": 15145
+      },
+      "instruction": "Pack x >= 0 samples into boxes of 12. Each nonempty shipment needs one additional empty box. Return number of boxes shipped.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "(x + 11) // 12 if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 13,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 11,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 12,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 24,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            },
+            {
+              "input": 121,
+              "expected": 12,
+              "pass": false,
+              "actual": 11
+            }
+          ],
+          "ms": 6258,
+          "tokens": 149
+        },
+        {
+          "model": "qwen3:8b",
+          "code": "(x + 11) // 12 if x >= 0 else 0",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 13,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 11,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 12,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 24,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            },
+            {
+              "input": 121,
+              "expected": 12,
+              "pass": false,
+              "actual": 11
+            }
+          ],
+          "ms": 8887,
+          "tokens": 194
+        },
+        {
+          "model": "llama3.2",
+          "code": "`max((x + 11) // 12, 1)`",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 13,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 11,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 12,
+              "expected": 2,
+              "pass": false,
+              "actual": 1
+            },
+            {
+              "input": 24,
+              "expected": 3,
+              "pass": false,
+              "actual": 2
+            },
+            {
+              "input": 121,
+              "expected": 12,
+              "pass": false,
+              "actual": 11
+            }
+          ],
+          "ms": 3208,
+          "tokens": 161
+        }
+      ]
+    },
+    {
+      "name": "timezone",
+      "path": "Qwen",
+      "solved": 1,
+      "hidden": 5,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 154,
+      "ms": 6640,
+      "baseline": {
+        "solved": 1,
+        "hidden": 5,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 154,
+        "ms": 6640
+      },
+      "instruction": "x is a signed minute offset from midnight. Return the hour of day on a 24-hour clock after adding 330 minutes, wrapping across days.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "(x + 330) % 1440 // 60",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 5,
+              "pass": true,
+              "actual": 5
+            },
+            {
+              "input": 1200,
+              "expected": 1,
+              "pass": true,
+              "actual": 1
+            }
+          ],
+          "hidden": [
+            {
+              "input": -331,
+              "expected": 23,
+              "pass": true,
+              "actual": 23
+            },
+            {
+              "input": -330,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 29,
+              "expected": 5,
+              "pass": true,
+              "actual": 5
+            },
+            {
+              "input": 30,
+              "expected": 6,
+              "pass": true,
+              "actual": 6
+            },
+            {
+              "input": 2550,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            }
+          ],
+          "ms": 6640,
+          "tokens": 154
+        },
+        {
+          "model": "llama3.2",
+          "code": "`max((x + 330) // 60 % 24, 24)`",
+          "examples": [
+            {
+              "input": 0,
+              "expected": 5,
+              "pass": false,
+              "actual": 24
+            },
+            {
+              "input": 1200,
+              "expected": 1,
+              "pass": false,
+              "actual": 24
+            }
+          ],
+          "hidden": [
+            {
+              "input": -331,
+              "expected": 23,
+              "pass": false,
+              "actual": 24
+            },
+            {
+              "input": -330,
+              "expected": 0,
+              "pass": false,
+              "actual": 24
+            },
+            {
+              "input": 29,
+              "expected": 5,
+              "pass": false,
+              "actual": 24
+            },
+            {
+              "input": 30,
+              "expected": 6,
+              "pass": false,
+              "actual": 24
+            },
+            {
+              "input": 2550,
+              "expected": 0,
+              "pass": false,
+              "actual": 24
+            }
+          ],
+          "ms": 2553,
+          "tokens": 167
+        }
+      ]
+    },
+    {
+      "name": "discount",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 1,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 649,
+      "ms": 41084,
+      "baseline": {
+        "solved": 0,
+        "hidden": 1,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 461,
+        "ms": 37270
+      },
+      "instruction": "x is a nonnegative price in cents. For x >= 2000 subtract 15 percent of x rounded down to whole cents, with discount capped at 500 cents. Return price paid.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "x if x < 2000 else min(x - (x // 20 * 3) // 10 * 9, x - 500)",
+          "examples": [
+            {
+              "input": 1000,
+              "expected": 1000,
+              "pass": true,
+              "actual": 1000
+            },
+            {
+              "input": 3000,
+              "expected": 2550,
+              "pass": false,
+              "actual": 2500
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1999,
+              "expected": 1999,
+              "pass": true,
+              "actual": 1999
+            },
+            {
+              "input": 2000,
+              "expected": 1700,
+              "pass": false,
+              "actual": 1500
+            },
+            {
+              "input": 2001,
+              "expected": 1701,
+              "pass": false,
+              "actual": 1501
+            },
+            {
+              "input": 3333,
+              "expected": 2834,
+              "pass": false,
+              "actual": 2833
+            },
+            {
+              "input": 5000,
+              "expected": 4500,
+              "pass": false,
+              "actual": 4325
+            }
+          ],
+          "ms": 12758,
+          "tokens": 195
+        },
+        {
+          "model": "qwen3:8b",
+          "code": "x if x < 2000 else min(x - (x // 20 * 3) // 10 * 9, x - 500)",
+          "examples": [
+            {
+              "input": 1000,
+              "expected": 1000,
+              "pass": true,
+              "actual": 1000
+            },
+            {
+              "input": 3000,
+              "expected": 2550,
+              "pass": false,
+              "actual": 2500
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1999,
+              "expected": 1999,
+              "pass": true,
+              "actual": 1999
+            },
+            {
+              "input": 2000,
+              "expected": 1700,
+              "pass": false,
+              "actual": 1500
+            },
+            {
+              "input": 2001,
+              "expected": 1701,
+              "pass": false,
+              "actual": 1501
+            },
+            {
+              "input": 3333,
+              "expected": 2834,
+              "pass": false,
+              "actual": 2833
+            },
+            {
+              "input": 5000,
+              "expected": 4500,
+              "pass": false,
+              "actual": 4325
+            }
+          ],
+          "ms": 24512,
+          "tokens": 266
+        },
+        {
+          "model": "llama3.2",
+          "code": "(x if x < 2000 else max(0, x - 500 - (x // 100) * 15))",
+          "examples": [
+            {
+              "input": 1000,
+              "expected": 1000,
+              "pass": true,
+              "actual": 1000
+            },
+            {
+              "input": 3000,
+              "expected": 2550,
+              "pass": false,
+              "actual": 2050
+            }
+          ],
+          "hidden": [
+            {
+              "input": 1999,
+              "expected": 1999,
+              "pass": true,
+              "actual": 1999
+            },
+            {
+              "input": 2000,
+              "expected": 1700,
+              "pass": false,
+              "actual": 1200
+            },
+            {
+              "input": 2001,
+              "expected": 1701,
+              "pass": false,
+              "actual": 1201
+            },
+            {
+              "input": 3333,
+              "expected": 2834,
+              "pass": false,
+              "actual": 2338
+            },
+            {
+              "input": 5000,
+              "expected": 4500,
+              "pass": false,
+              "actual": 3750
+            }
+          ],
+          "ms": 3814,
+          "tokens": 188
+        }
+      ]
+    },
+    {
+      "name": "heartbeat",
+      "path": "Qwen",
+      "solved": 0,
+      "hidden": 2,
+      "checks": 5,
+      "calls": 1,
+      "tokens": 154,
+      "ms": 22354,
+      "baseline": {
+        "solved": 0,
+        "hidden": 2,
+        "checks": 5,
+        "calls": 1,
+        "tokens": 154,
+        "ms": 22354
+      },
+      "instruction": "Return seconds until the next strictly later multiple of 45 seconds, given elapsed seconds x >= 0.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "(45 - (x % 45)) % 45 if x % 45 != 0 else 0",
+          "examples": [
+            {
+              "input": 10,
+              "expected": 35,
+              "pass": true,
+              "actual": 35
+            },
+            {
+              "input": 50,
+              "expected": 40,
+              "pass": true,
+              "actual": 40
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 45,
+              "pass": false,
+              "actual": 0
+            },
+            {
+              "input": 44,
+              "expected": 1,
+              "pass": true,
+              "actual": 1
+            },
+            {
+              "input": 45,
+              "expected": 45,
+              "pass": false,
+              "actual": 0
+            },
+            {
+              "input": 89,
+              "expected": 1,
+              "pass": true,
+              "actual": 1
+            },
+            {
+              "input": 180,
+              "expected": 45,
+              "pass": false,
+              "actual": 0
+            }
+          ],
+          "ms": 22354,
+          "tokens": 154
+        },
+        {
+          "model": "llama3.2",
+          "code": "`x % 45 + 45 - (x + 45) % 45`",
+          "examples": [
+            {
+              "input": 10,
+              "expected": 35,
+              "pass": false,
+              "actual": 45
+            },
+            {
+              "input": 50,
+              "expected": 40,
+              "pass": false,
+              "actual": 45
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 45,
+              "pass": true,
+              "actual": 45
+            },
+            {
+              "input": 44,
+              "expected": 1,
+              "pass": false,
+              "actual": 45
+            },
+            {
+              "input": 45,
+              "expected": 45,
+              "pass": true,
+              "actual": 45
+            },
+            {
+              "input": 89,
+              "expected": 1,
+              "pass": false,
+              "actual": 45
+            },
+            {
+              "input": 180,
+              "expected": 45,
+              "pass": true,
+              "actual": 45
+            }
+          ],
+          "ms": 2629,
+          "tokens": 158
+        }
+      ]
+    },
+    {
+      "name": "slices",
+      "path": "Qwen \u2192 Llama \u2192 Qwen repair",
+      "solved": 0,
+      "hidden": 3,
+      "checks": 5,
+      "calls": 3,
+      "tokens": 605,
+      "ms": 26508,
+      "baseline": {
+        "solved": 0,
+        "hidden": 3,
+        "checks": 5,
+        "calls": 2,
+        "tokens": 403,
+        "ms": 21406
+      },
+      "instruction": "x is the nonnegative number of guests. Each needs 3 slices. Order whole 8-slice pizzas, plus one extra pizza for every complete group of 10 guests.",
+      "attempts": [
+        {
+          "model": "qwen3:8b",
+          "code": "(x + 9) // 10 + (x * 3 + 7) // 8",
+          "examples": [
+            {
+              "input": 4,
+              "expected": 2,
+              "pass": false,
+              "actual": 3
+            },
+            {
+              "input": 12,
+              "expected": 6,
+              "pass": false,
+              "actual": 7
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 8,
+              "expected": 3,
+              "pass": false,
+              "actual": 4
+            },
+            {
+              "input": 9,
+              "expected": 4,
+              "pass": false,
+              "actual": 5
+            },
+            {
+              "input": 10,
+              "expected": 5,
+              "pass": true,
+              "actual": 5
+            },
+            {
+              "input": 20,
+              "expected": 10,
+              "pass": true,
+              "actual": 10
+            }
+          ],
+          "ms": 8687,
+          "tokens": 161
+        },
+        {
+          "model": "qwen3:8b",
+          "code": "(x + 9) // 10 + (x * 3 + 7) // 8 - (x * 3 + 7) % 8 // 8",
+          "examples": [
+            {
+              "input": 4,
+              "expected": 2,
+              "pass": false,
+              "actual": 3
+            },
+            {
+              "input": 12,
+              "expected": 6,
+              "pass": false,
+              "actual": 7
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": true,
+              "actual": 0
+            },
+            {
+              "input": 8,
+              "expected": 3,
+              "pass": false,
+              "actual": 4
+            },
+            {
+              "input": 9,
+              "expected": 4,
+              "pass": false,
+              "actual": 5
+            },
+            {
+              "input": 10,
+              "expected": 5,
+              "pass": true,
+              "actual": 5
+            },
+            {
+              "input": 20,
+              "expected": 10,
+              "pass": true,
+              "actual": 10
+            }
+          ],
+          "ms": 12719,
+          "tokens": 242
+        },
+        {
+          "model": "llama3.2",
+          "code": "`min((x + 8) // 8 * 3 + (x + 8) // 10, (x + 8) // 8 * 3 + (x + 8) // 5)`",
+          "examples": [
+            {
+              "input": 4,
+              "expected": 2,
+              "pass": false,
+              "actual": 4
+            },
+            {
+              "input": 12,
+              "expected": 6,
+              "pass": false,
+              "actual": 8
+            }
+          ],
+          "hidden": [
+            {
+              "input": 0,
+              "expected": 0,
+              "pass": false,
+              "actual": 3
+            },
+            {
+              "input": 8,
+              "expected": 3,
+              "pass": false,
+              "actual": 7
+            },
+            {
+              "input": 9,
+              "expected": 4,
+              "pass": false,
+              "actual": 7
+            },
+            {
+              "input": 10,
+              "expected": 5,
+              "pass": false,
+              "actual": 7
+            },
+            {
+              "input": 20,
+              "expected": 10,
+              "pass": false,
+              "actual": 11
+            }
+          ],
+          "ms": 5102,
+          "tokens": 202
+        }
+      ]
+    }
+  ]
+}

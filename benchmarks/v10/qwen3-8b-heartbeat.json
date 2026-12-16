@@ -1,0 +1,6 @@
+{
+  "output": "(45 - (x % 45)) % 45 if x % 45 != 0 else 0",
+  "finish": "stop",
+  "tokens": 154,
+  "ms": 22354
+}

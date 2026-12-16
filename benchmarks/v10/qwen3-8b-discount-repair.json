@@ -1,0 +1,6 @@
+{
+  "output": "x if x < 2000 else min(x - (x // 20 * 3) // 10 * 9, x - 500)",
+  "finish": "stop",
+  "tokens": 266,
+  "ms": 24512
+}

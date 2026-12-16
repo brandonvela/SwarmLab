@@ -1,0 +1,6 @@
+{
+  "output": "(x if x < 2000 else max(0, x - 500 - (x // 100) * 15))",
+  "finish": "stop",
+  "tokens": 188,
+  "ms": 3814
+}

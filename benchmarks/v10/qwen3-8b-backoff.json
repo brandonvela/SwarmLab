@@ -1,0 +1,6 @@
+{
+  "output": "3 * (2 ** x) if 3 * (2 ** x) <= 90 else 90",
+  "finish": "stop",
+  "tokens": 152,
+  "ms": 7126
+}

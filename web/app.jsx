@@ -1,3 +1,4 @@
+import { PythonTrack } from './python.jsx'
 import { Routing } from './routing.jsx'
 import { Generation } from './generation.jsx'
 import { Agents } from './agents.jsx'
@@ -119,7 +120,7 @@ function App() {
     <>
       <header>
         <strong>
-          <i>✳</i> SwarmLab <span>/ 0.9</span>
+          <i>✳</i> SwarmLab <span>/ 1.0</span>
         </strong>
         <small>
           {offline
@@ -129,9 +130,10 @@ function App() {
               : events.length
                 ? 'Monitoring'
                 : 'Waiting'}{' '}
-          · {rows.length}/40
+          · JS {rows.length}/40
         </small>
       </header>
+      <PythonTrack />
       <Routing />
       <Generation />
       <Agents />

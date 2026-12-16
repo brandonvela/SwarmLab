@@ -1,0 +1,6 @@
+{
+  "output": "`max((x + 11) // 12, 1)`",
+  "finish": "stop",
+  "tokens": 161,
+  "ms": 3208
+}

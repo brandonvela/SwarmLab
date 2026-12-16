@@ -1,0 +1,6 @@
+{
+  "output": "(x * 4 * 100 if x < 800 else 800 * 4 * 100 + (x - 800) * 7 * 100) if x >= 0 else 0",
+  "finish": "stop",
+  "tokens": 331,
+  "ms": 22917
+}

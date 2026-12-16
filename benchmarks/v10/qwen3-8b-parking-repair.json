@@ -1,0 +1,6 @@
+{
+  "output": "max(0, min(250 * ((x + 59) // 60 - 1), 1200)) if x >= 0 else 0",
+  "finish": "stop",
+  "tokens": 253,
+  "ms": 15793
+}
