@@ -1,0 +1,64 @@
+{
+  "goal": "Build a task manager with a persistent REST API. Reject blank titles. Support creating, listing, completing and deleting tasks.",
+  "model": "qwen3:8b",
+  "steps": [
+    {
+      "role": "planner",
+      "output": "1. Normalize title in validation.js: trim, lowercase, reject blanks.  \n2. In tasks.js, manage state with SQLite: create, list, mark complete, delete.  \n3. Expose REST endpoints for each task action, using normalized titles.",
+      "ms": 8967,
+      "tokens": 156
+    },
+    {
+      "role": "coder-validation",
+      "output": "function normalize(value) {\n  if (typeof value === 'string') {\n    const trimmed = value.trim();\n    if (trimmed.length >= 1 && trimmed.length <= 100) {\n      return trimmed.toLowerCase();\n    }\n  }\n  return null;\n}",
+      "ms": 6513,
+      "tokens": 217
+    },
+    {
+      "role": "coder-tasks",
+      "output": "function apply(input) {\n  const { tasks, action, id, title, done } = input;\n  if (!tasks || !Array.isArray(tasks)) return tasks;\n\n  switch (action) {\n    case 'create':\n      if (title && normalize(title) !== null) {\n        const newTask = {\n          id: tasks.length > 0 ? tasks[tasks.length - 1].id + 1 : 1,\n          title: normalize(title),\n          done: false\n        };\n        tasks.push(newTask);\n      }\n      break;\n    case 'update':\n      if (id !== undefined) {\n        const task = tasks.find(t => t.id === id);\n        if (task) {\n          task.done = done;\n        }\n      }\n      break;\n    case 'delete':\n      if (id !== undefined) {\n        const index = tasks.findIndex(t => t.id === id);\n        if (index !== -1) {\n          tasks.splice(index, 1);\n        }\n      }\n      break;\n    default:\n      break;\n  }\n\n  return tasks;\n}",
+      "ms": 19673,
+      "tokens": 456
+    },
+    {
+      "role": "tester",
+      "output": "[\"Task 1\", \"\", \"Complete report\", 123, \"Review document\"]",
+      "ms": 3147,
+      "tokens": 116
+    },
+    {
+      "role": "reviewer",
+      "output": "PASS",
+      "ms": 10097,
+      "tokens": 508
+    },
+    {
+      "role": "repair-validation",
+      "output": "function normalize(value) {\n  if (typeof value === 'string') {\n    const trimmed = value.trim();\n    if (trimmed.length >= 1 && trimmed.length <= 100) {\n      return trimmed;\n    }\n  }\n  return null;\n}",
+      "ms": 7359,
+      "tokens": 247
+    }
+  ],
+  "stage": "verified",
+  "extra": [
+    "Task 1",
+    "",
+    "Complete report",
+    123,
+    "Review document"
+  ],
+  "first": {
+    "total": 22,
+    "failed": [
+      "title-0",
+      "title-10",
+      "title-12",
+      "title-14",
+      "create"
+    ]
+  },
+  "final": {
+    "total": 22,
+    "failed": []
+  }
+}

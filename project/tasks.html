@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SwarmLab · Tasks</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101319;
+      color: #eef3fa;
+      font: 16px system-ui;
+      margin: auto;
+      max-width: 740px;
+      padding: 7vh 5%;
+    }
+    header,
+    form,
+    li,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    nav {
+      justify-content: space-between;
+    }
+    small,
+    footer {
+      color: #a3aec2;
+      font: 12px monospace;
+    }
+    b {
+      color: #70e4be;
+    }
+    h1 {
+      font-size: 48px;
+      letter-spacing: -2px;
+      margin: 48px 0 6px;
+    }
+    progress {
+      margin: 16px 0 28px;
+      accent-color: #70e4be;
+      width: 100%;
+      height: 8px;
+    }
+    input,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #354050;
+      border-radius: 10px;
+      padding: 13px;
+      background: #1b222e;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      accent-color: #70e4be;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    form button {
+      background: #70e4be;
+      color: #10261e;
+    }
+    ul {
+      padding: 0;
+      margin: 22px 0;
+    }
+    li {
+      padding: 16px 0;
+      border-bottom: 1px solid #303943;
+    }
+    label {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    input[type='checkbox'] {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    label:has(:checked) {
+      text-decoration: line-through;
+      color: #9eabba;
+    }
+    li button {
+      font-size: 12px;
+      color: #ffbbad;
+      padding: 8px;
+    }
+    p {
+      color: #a3aec2;
+    }
+    footer {
+      margin-top: 38px;
+    }
+    #error {
+      color: #ffbbad;
+    }
+  </style>
+  <header>
+    <strong><b>✳</b> SwarmLab</strong><small>06 / LOCAL PROJECT</small>
+  </header>
+  <h1>Tasks</h1>
+  <nav><span id="count"></span><small>SQLite · on this Mac</small></nav>
+  <progress value="0" max="1"></progress>
+  <form>
+    <input
+      aria-label="Task title"
+      placeholder="What needs doing?"
+      maxlength="100"
+      required
+    /><button>Add task</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <ul></ul>
+  <p id="empty">No tasks yet. Add your first task above.</p>
+  <footer>Qwen3 8B · generated validation and task logic</footer>
+  <script>
+    const $ = (s) => document.querySelector(s)
+    async function refresh(url = '/tasks', method = 'GET', body) {
+      $('#error').textContent = ''
+      try {
+        const r = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+        const data = await r.json()
+        if (!r.ok) throw Error(data.error)
+        if (method !== 'GET') {
+          if (method === 'POST') $('form').reset()
+          return refresh()
+        }
+        const done = data.filter((t) => t.done).length
+        $('#count').textContent = done + ' of ' + data.length + ' complete'
+        $('progress').value = done / (data.length || 1)
+        $('#empty').hidden = !!data.length
+        $('ul').replaceChildren(
+          ...data.map((t) => {
+            const row = document.createElement('li'),
+              label = document.createElement('label'),
+              box = document.createElement('input'),
+              remove = document.createElement('button')
+            box.type = 'checkbox'
+            box.checked = t.done
+            box.onchange = () => {
+              const done = box.checked
+              box.checked = t.done
+              refresh('/tasks/' + t.id, 'PATCH', { done })
+            }
+            label.append(box, t.title)
+            remove.textContent = 'Delete'
+            remove.onclick = () => refresh('/tasks/' + t.id, 'DELETE')
+            row.append(label, remove)
+            return row
+          }),
+        )
+      } catch (e) {
+        $('#error').textContent = e.message
+      }
+    }
+    $('form').onsubmit = (e) => {
+      e.preventDefault()
+      refresh('/tasks', 'POST', { title: $('form input').value })
+    }
+    refresh()
+  </script>
+</html>

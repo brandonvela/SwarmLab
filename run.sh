@@ -18,6 +18,15 @@ for i in {1..90}; do
   kill -0 "$pid" || { tail runs/server.log; exit 2; }
   if curl -fs http://127.0.0.1:18472/health >/dev/null; then
     export CPU=1
+    if [ "${1:-}" = project ]; then
+      shift
+      python_bin=${PYTHON:-python3}
+      if [ -z "${PYTHON:-}" ] && [ -x "$HOME/anaconda3/bin/python" ]; then
+        python_bin="$HOME/anaconda3/bin/python"
+      fi
+      "$python_bin" -m project.generate "$@"
+      exit
+    fi
     if [ "${1:-}" = agents ]; then node agents.mjs; exit; fi
     if [ "${1:-}" = suite ]; then node suite.mjs; exit; fi
     if [ "$#" = 0 ]; then set -- shipping overtime clamp; fi
