@@ -6,8 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
-import time
-from urllib.request import Request, urlopen
+from swarmlab.models import chat
 
 DEFAULT = "Build a task manager with a persistent REST API. Reject blank titles. Support creating, listing, completing and deleting tasks."
 CONTRACTS = {
@@ -52,19 +51,12 @@ class Project:
 
     def ask(self, role, prompt, limit):
         self.save(role)
-        started = time.monotonic()
-        payload = dict(model=self.trace["model"], temperature=0, max_tokens=limit, messages=[
-            dict(role="system", content=f"You are the {role}. Follow the fixed contract. No markdown."),
-            dict(role="user", content=self.trace["goal"] + "\n" + prompt),
-        ])
-        request = Request("http://127.0.0.1:18472/v1/chat/completions", json.dumps(payload).encode(),
-                          {"Content-Type": "application/json"})
-        with urlopen(request, timeout=180) as response:
-            data = json.load(response)
-        raw = data["choices"][0]["message"]["content"].strip()
+        result = chat(self.trace["model"], f"You are the {role}. Follow the fixed contract. No markdown.",
+                      self.trace["goal"] + "\n" + prompt, limit)
+        raw = result["output"]
         output = re.sub(r"^```(?:javascript|js|json)?\s*|\s*```$", "", raw)
-        self.trace["steps"].append(dict(role=role, output=output, tokens=data["usage"]["total_tokens"],
-                                        ms=round((time.monotonic()-started)*1000)))
+        self.trace["steps"].append(dict(role=role, output=output, tokens=result["tokens"],
+                                        ms=result["ms"]))
         return output
 
     def build(self):

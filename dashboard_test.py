@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 import dashboard
 from project.test_generate import GenerationTests
+from swarmlab.test_backend import BackendTests
 
 
 class DashboardTest(unittest.TestCase):

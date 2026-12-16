@@ -2,6 +2,46 @@
 
 [![Benchmark tests](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml/badge.svg)](https://github.com/brandonvela/SwarmLab/actions/workflows/test.yml)
 
+## v0.7 · Python benchmark backend
+
+SwarmLab runs local coding experiments and measures whether a second attempt fixes mistakes. Python manages inference and experiment decisions. React displays live results through FastAPI. JavaScript task definitions and the QuickJS grader keep the same execution environment across versions.
+
+| Component | Responsibility |
+| --- | --- |
+| [Model manager](swarmlab/models.py) | Resolve Ollama weights, start one CPU server, wait for readiness, time requests and stop the process on exit |
+| [Benchmark runner](swarmlab/bench.py) | Send public examples, request one repair on failure, grade hidden cases and atomically save traces |
+| [Agent pilot](swarmlab/agents.py) | Validate Llama inputs, ask Qwen to plan and review, reject patches that fail visible tests |
+| [Project generator](project/generate.py) | Generate and verify two cooperating task manager modules |
+| [Grading bridge](swarmlab/bridge.mjs) | Pass JSON between Python and the JavaScript reference functions and sandbox |
+
+### Reproduce the migration check
+
+Use Python 3.11+ and Node 24 from the repository root. These checks run offline after installation. They feed recorded model responses back through the Python pipeline and compare the complete traces for 40 model/task pairs and three agent tasks.
+
+```sh
+npm ci --ignore-scripts
+python3 -m unittest swarmlab.test_backend
+npm test
+```
+
+### Run live on macOS
+
+Install Ollama.app and pull both models first. The default server is bundled with Ollama.app. Set `LLAMA_SERVER` or `OLLAMA_MODELS` to override its executable or weights directory. Run one experiment at a time on port 18472. For the dashboard, install `requirements.txt` and start `npm run dashboard` in another terminal.
+
+```sh
+ollama pull llama3.2
+ollama pull qwen3:8b
+python3 -m swarmlab trial       # 20 tasks per model
+python3 -m swarmlab agents      # three collaborative tasks
+python3 -m swarmlab functions   # original four-task comparison
+```
+
+The existing npm commands call the Python backend. The archived scores below come from earlier trials.
+
+### Live smoke test · dedupe
+
+Both models treated a flat array of numbers as nested data. For input `[2,3,2]`, Llama returned `[2]` and Qwen raised an exception. The Python runner requested one repair from each model. Neither improved on the five hidden checks. [Llama](benchmarks/v07/llama3.2-dedupe.json) passed 2/5 and [Qwen](benchmarks/v07/qwen3-8b-dedupe.json) passed 1/5. This single task exercises failure handling and cannot rank the models overall.
+
 ## v0.6 · Can a local model build two cooperating modules?
 
 [Python orchestration](project/generate.py) runs planning, coding, test generation and review through local Ollama. Qwen3 8B writes title validation and task operations in JavaScript. SwarmLab supplies the REST API, SQLite storage, UI and independent checks. The brief is scoped to this task manager template.
@@ -112,7 +152,7 @@ Open **functions.html** locally and expand a draft or repair to inspect the code
 
 ## Generate fresh responses on macOS
 
-The tested setup uses an M1 Pro with 16 GiB of memory and Ollama.app with its bundled llama-server executable. The launcher expects the default Ollama model directory and installed llama3.2:latest and qwen3:8b weights. It uses loopback port 18472 and runs one CPU model at a time. Other installations may need changes to [run.sh](run.sh).
+The tested setup uses an M1 Pro with 16 GiB of memory and Ollama.app with its bundled llama-server executable. The launcher expects the default Ollama model directory and installed llama3.2:latest and qwen3:8b weights. It uses loopback port 18472 and runs one CPU model at a time. Other installations may need changes to [the model manager](swarmlab/models.py).
 
 ```sh
 npm run bench:v03
@@ -123,7 +163,7 @@ The run writes JSON to a new folder under runs/ and replaces functions.html. Res
 ## Design and limitations
 
 - [Task definitions](cases.mjs) separate examples from cases withheld from model prompts. All fixtures are public.
-- [Runner](suite.mjs) makes at most two calls per task. Only public example failures enter the repair prompt.
+- [Runner](swarmlab/bench.py) makes at most two calls per task. Only public example failures enter the repair prompt.
 - [Grader](grade.mjs) uses a fresh QuickJS WebAssembly context per input, a 16 MiB runtime memory cap and a 250 ms interrupt deadline. It exposes no Node.js bindings. This is a local experiment, not a hardened service for hostile code.
 - [Tests](grade.test.mjs) check reference implementations, unavailable host APIs and interruption of infinite loops.
 - [Earlier experiments](EARLY_EXPERIMENTS.md) cover numeric expressions and reviewer strategies.
